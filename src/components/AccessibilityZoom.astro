@@ -1,3 +1,8 @@
+---
+interface Props { lang?: 'fr' | 'en'; }
+const { lang = 'fr' } = Astro.props;
+const en = lang === 'en';
+---
 <div class="accessibility-zoom" data-accessibility-zoom>
   <div
     id="accessibility-zoom-panel"
@@ -6,18 +11,18 @@
     aria-labelledby="accessibility-zoom-title"
   >
     <div class="accessibility-zoom__header">
-      <span id="accessibility-zoom-title">Taille du site</span>
+      <span id="accessibility-zoom-title">{en ? 'Site size' : 'Taille du site'}</span>
       <output class="accessibility-zoom__value" data-zoom-value aria-live="polite">100 %</output>
     </div>
 
     <div class="accessibility-zoom__controls">
-      <button type="button" data-zoom-out aria-label="Réduire la taille du site" title="Réduire">
+      <button type="button" data-zoom-out aria-label={en ? 'Decrease site size' : 'Réduire la taille du site'} title={en ? 'Decrease' : 'Réduire'}>
         <span aria-hidden="true">−</span>
       </button>
       <button type="button" class="accessibility-zoom__reset" data-zoom-reset>
-        Réinitialiser
+        {en ? 'Reset' : 'Réinitialiser'}
       </button>
-      <button type="button" data-zoom-in aria-label="Agrandir la taille du site" title="Agrandir">
+      <button type="button" data-zoom-in aria-label={en ? 'Increase site size' : 'Agrandir la taille du site'} title={en ? 'Increase' : 'Agrandir'}>
         <span aria-hidden="true">+</span>
       </button>
     </div>
@@ -34,7 +39,7 @@
       <circle cx="12" cy="4.5" r="2.25" />
       <path d="M4 8.5h16M12 7v13M7.5 20l4.5-7 4.5 7" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
-    <span>Accessibilité</span>
+    <span>{en ? 'Accessibility' : 'Accessibilité'}</span>
   </button>
 </div>
 

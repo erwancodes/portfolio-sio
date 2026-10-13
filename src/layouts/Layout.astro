@@ -8,17 +8,27 @@ import Analytics from '@vercel/analytics/astro';
 interface Props {
   title: string;
   description?: string;
+  lang?: 'fr' | 'en';
+  portfolio?: boolean;
 }
 
-const { title, description = "Portfolio d'Erwan Sagnardon - Étudiant BTS SIO option SLAM" } = Astro.props;
+const { title, lang = 'fr', portfolio = false, description = lang === 'en'
+  ? 'Erwan Sagnardon — IT student specialising in software development. Projects, skills, education and professional experience.'
+  : "Portfolio d'Erwan Sagnardon - Étudiant BTS SIO option SLAM" } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    {portfolio && <>
+      <link rel="canonical" href={`https://erwancodes.me${lang === 'en' ? '/en' : '/'}`} />
+      <link rel="alternate" hreflang="fr" href="https://erwancodes.me/" />
+      <link rel="alternate" hreflang="en" href="https://erwancodes.me/en" />
+      <link rel="alternate" hreflang="x-default" href="https://erwancodes.me/" />
+    </>}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <script is:inline>
@@ -33,13 +43,13 @@ const { title, description = "Portfolio d'Erwan Sagnardon - Étudiant BTS SIO op
   </head>
   <body class="min-h-screen bg-background text-foreground transition-colors duration-300">
     <div class="mx-auto max-w-3xl px-6">
-      <Header />
+      <Header lang={lang} portfolio={portfolio} />
       <main class="py-12">
         <slot />
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </div>
-    <AccessibilityZoom />
+    <AccessibilityZoom lang={lang} />
     <Analytics />
   </body>
 </html>
