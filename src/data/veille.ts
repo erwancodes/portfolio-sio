@@ -510,6 +510,52 @@ Pour le bornage 1, l'interet est la capacite annoncee d'une startup humanoide a 
       { aspect: 'Limite', detail: 'Taches preparees ailleurs ; evaluation et resultats publies par Figure' },
     ],
   },
+  {
+    slug: 'agile-robots-nvidia-agile-one-sn-octobre-2026',
+    title: 'Agile ONE SN : un humanoide de recherche cle en main avec NVIDIA',
+    date: '2026-10-21',
+    tag: 'Humanoide',
+    bornage: 'Bornage 1 — Startups robotique & open source humanoide',
+    bornageId: 'B1',
+    summary: "La startup allemande Agile Robots lance avec NVIDIA l'Agile ONE SN, un humanoide compact livre preconfigure avec Jetson Thor et Isaac GR00T pour les laboratoires de recherche.",
+    description: `Agile Robots a presente l'Agile ONE SN le 21 octobre 2026, lors de la GTC de NVIDIA a Berlin. Ce robot humanoide compact mesure environ 1,40 m et reprend le corps de l'Agile ONE S. Il embarque le calculateur NVIDIA Jetson Thor et la pile logicielle Isaac GR00T, deja installes et configures.
+
+L'objectif est de faire gagner du temps aux laboratoires : au lieu d'assembler materiel et logiciels, les chercheurs recoivent une plateforme prete a entrainer et tester des competences robotiques. Ces competences doivent ensuite pouvoir etre transferees vers l'Agile ONE, la version industrielle grande taille. NVIDIA cite l'interet d'institutions comme Stanford et l'ETH Zurich.
+
+La disponibilite est annoncee pour debut 2027. Agile Robots vise 1 000 a 2 000 humanoides produits l'an prochain, un objectif de l'entreprise et non un volume confirme. Pour le bornage 1, l'annonce montre une startup europeenne qui s'appuie sur l'ecosysteme NVIDIA pour se faire une place sur le marche des humanoides.`,
+    source: 'https://www.agile-robots.com/en/news/detail/agile-robots-launches-agile-one-sn/',
+    sourceLabel: 'Agile Robots - annonce officielle',
+    pdf: '/pdfs/news_octobre_18_agile_one_sn.pdf',
+    keyPoints: [
+      { aspect: 'Acteurs', detail: 'Agile Robots (Munich) avec NVIDIA, presentation a la GTC Berlin' },
+      { aspect: 'Plateforme', detail: 'Humanoide de 1,40 m, Jetson Thor et Isaac GR00T preconfigures' },
+      { aspect: 'Cible', detail: 'Laboratoires de recherche, avec transfert vers l Agile ONE industriel' },
+      { aspect: 'Limite', detail: 'Disponible debut 2027 ; objectifs de production annonces par l entreprise' },
+    ],
+  },
+  {
+    slug: 'google-deepmind-genie-4-world-model-octobre-2026',
+    title: 'Genie 4 : le world model de Google DeepMind simule un humanoide',
+    date: '2026-10-27',
+    tag: 'World model',
+    bornage: 'Bornage 2 — World Models IA pour la robotique',
+    bornageId: 'B2',
+    summary: 'Google DeepMind presente Genie 4, un world model qui genere des environnements interactifs en temps reel et montre son usage pour simuler un robot humanoide guide par Gemini.',
+    description: `Google DeepMind a annonce Genie 4 le 27 octobre 2026. Ce modele genere en temps reel des environnements interactifs dans lesquels on peut se deplacer et agir. Par rapport a Genie 3, il ameliore la physique, les mouvements humains et ajoute l'audio et le dialogue.
+
+DeepMind a montre un usage robotique : Genie 4 simule le robot humanoide Apollo d'Apptronik jouant aux dames, pendant qu'un modele Gemini decoupe la tache en etapes et les transmet au world model. L'idee est de tester le comportement d'un robot dans un monde genere avant de le faire agir dans le monde reel.
+
+Genie 4 est pour l'instant un apercu de recherche reserve a des testeurs selectionnes. Google n'a publie que des demonstrations choisies, sans evaluation chiffree ni etude de transfert vers un vrai robot. Pour le bornage 2, c'est un signal fort : un grand laboratoire positionne explicitement son world model comme outil de simulation pour la robotique.`,
+    source: 'https://www.techtarget.com/news/google-genie-4-brings-world-models-closer-to-robot-and-ai-testing/873464/',
+    sourceLabel: 'TechTarget',
+    pdf: '/pdfs/news_octobre_19_genie_4.pdf',
+    keyPoints: [
+      { aspect: 'Acteur', detail: 'Google DeepMind, successeur de Genie 3' },
+      { aspect: 'Capacites', detail: 'Mondes interactifs en temps reel, physique amelioree, audio' },
+      { aspect: 'Usage robotique', detail: 'Simulation de l humanoide Apollo pilote par un modele Gemini' },
+      { aspect: 'Limite', detail: 'Apercu de recherche ; demonstrations sans evaluation chiffree' },
+    ],
+  },
 ];
 
 export function formatDate(dateStr: string): string {
