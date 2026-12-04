@@ -30,6 +30,8 @@ export interface Outil {
   url?: string;
   description: string;
   retourExperience?: string;
+  /** Retour d'experience structure : ce qui marche, les limites, le verdict. */
+  rex?: { pointsForts: string[]; limites: string[]; verdict: string };
   /** Mois du test pour les outils mensuels, ex: "mars 2026". */
   moisTeste?: string;
 }
@@ -38,6 +40,9 @@ export interface MiseEnOeuvre {
   titre: string;
   description: string;
   lien?: { label: string; href: string };
+  /** Lien entre la mise en application et les actualites de la veille. */
+  lienVeille?: string[];
+  stack?: string[];
 }
 
 export const themeVeille = 'La robotique humanoide et industrielle';
@@ -71,6 +76,17 @@ export const outils: Outil[] = [
       "Centralisation des flux RSS des sources specialisees (DeepMind, NVIDIA, Pause Hardware, Infineon...) avec filtrage par mots-cles et tagging.",
     retourExperience:
       "Outil principal : permet de scanner rapidement plusieurs dizaines d'articles par jour et de ne retenir que ceux qui correspondent au bornage.",
+    rex: {
+      pointsForts: [
+        "Lecture rapide de plusieurs dizaines d'articles par jour depuis une seule interface",
+        "Tags et dossiers par bornage : je range chaque news dans B1 ou B2 des la lecture",
+      ],
+      limites: [
+        "Les meilleurs filtres (assistant IA Leo) sont reserves a la version payante",
+        "Beaucoup de bruit si les sources ne sont pas triees regulierement",
+      ],
+      verdict: "Outil principal de ma veille, conserve en permanence.",
+    },
   },
   {
     nom: 'Google Alerts',
@@ -81,6 +97,17 @@ export const outils: Outil[] = [
       "Alertes email parametrees sur les mots-cles cles (humanoid robot, world model, Optimus, Cosmos...) pour ne rien manquer en dehors des flux RSS.",
     retourExperience:
       "Complementaire de Feedly : capte les annonces presse et les publications hors blogs RSS.",
+    rex: {
+      pointsForts: [
+        "Capte les communiques de presse et articles hors flux RSS",
+        "Configuration en deux minutes, alertes recues directement par email",
+      ],
+      limites: [
+        "Beaucoup de faux positifs sur des mots-cles generiques comme « robot »",
+        "Pas de tri ni de priorisation des resultats",
+      ],
+      verdict: "Conserve en complement de Feedly, avec des mots-cles precis.",
+    },
   },
   {
     nom: 'Perplexity',
@@ -91,6 +118,17 @@ export const outils: Outil[] = [
       "Recherche assistee par IA pour croiser rapidement plusieurs sources, obtenir des pistes documentees et verifier la pertinence d'une actualite avant de l'integrer a la veille.",
     retourExperience:
       "Utile pour gagner du temps sur la phase de qualification : je l'utilise comme point de depart, puis je verifie les sources primaires avant de retenir une news.",
+    rex: {
+      pointsForts: [
+        "Croise plusieurs sources en une seule recherche et cite ses liens",
+        "Gain de temps pour qualifier une news avant de l'ajouter a la veille",
+      ],
+      limites: [
+        "Peut resumer de facon approximative ou se tromper de date",
+        "Ne remplace jamais la lecture de la source primaire",
+      ],
+      verdict: "Conserve pour la qualification, toujours avec verification de la source.",
+    },
   },
   {
     nom: 'OpenFlux',
@@ -102,6 +140,17 @@ export const outils: Outil[] = [
     retourExperience:
       "Permet de structurer ma veille avec mes propres categories et un design epure. Bon test grandeur nature pour mon flux Bornage 1.",
     moisTeste: 'mars 2026',
+    rex: {
+      pointsForts: [
+        "Outil que j'ai developpe moi-meme : categories adaptees a mes deux bornages",
+        "Mise a jour automatique chaque jour via GitHub Actions, sans intervention",
+      ],
+      limites: [
+        "Maintenance a ma charge (flux casses, mises a jour)",
+        "Pas d'application mobile",
+      ],
+      verdict: "Conserve pour le bornage 1 ; bon exercice de mise en production.",
+    },
   },
   {
     nom: 'Inoreader',
@@ -113,10 +162,33 @@ export const outils: Outil[] = [
     retourExperience:
       "Plus puissant que Feedly sur le filtrage, mais ergonomie moins immediate. Conserve pour les recherches multi-sources.",
     moisTeste: 'avril 2026',
+    rex: {
+      pointsForts: [
+        "Regles de filtrage plus fines que Feedly (mots-cles, exclusions)",
+        "Detection des doublons quand une meme annonce est reprise par plusieurs medias",
+      ],
+      limites: [
+        "Ergonomie moins immediate que Feedly",
+        "Fonctions avancees limitees en version gratuite",
+      ],
+      verdict: "Garde pour les recherches multi-sources ; Feedly reste l'outil quotidien.",
+    },
   },
 ];
 
-export const misesEnOeuvre: MiseEnOeuvre[] = [];
+export const misesEnOeuvre: MiseEnOeuvre[] = [
+  {
+    titre: "Helios — rover martien autonome pilote par l'IA",
+    description:
+      "Helios est la mise en application concrete de ma veille sur la robotique et les world models. Le visiteur joue le centre de controle sur Terre : il envoie une mission en langage naturel a un rover pose sur un vrai terrain martien (cratere Jezero, donnees de relief de la NASA). A cause du delai Terre-Mars (4 a 24 minutes), le rover ne peut pas etre pilote en direct : il doit voir, planifier, decider et agir seul.\n\nLe projet reprend en miniature la tendance suivie dans ma veille : les modeles vision -> raisonnement -> action. Deux IA se partagent le travail : Claude joue le cerveau lent (il analyse la camera, planifie la mission et ecrit le journal de bord) et Jev joue les reflexes rapides (continuer ou rentrer selon la batterie, contourner un obstacle, s'abriter d'une tempete). Le rover fonctionne a l'energie solaire : il faut gerer la batterie et rentrer avant la nuit martienne.",
+    lien: { label: 'Ouvrir Helios', href: 'https://helios.erwanx.com/' },
+    lienVeille: [
+      "World models et simulation pour entrainer les robots (bornage 2 : NVIDIA Cosmos, Genie, World Labs Atlas)",
+      "Modeles vision-langage-action des humanoides (bornage 1 : Figure Helix, Generalist, Xiaomi)",
+    ],
+    stack: ['TanStack Start', 'Three.js', 'Convex', 'Cloudflare Workers', 'OpenRouter (Claude + Jev)', 'Donnees NASA'],
+  },
+];
 
 export const articles: Article[] = [
   {
