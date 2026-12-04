@@ -57,6 +57,7 @@ const skillGroups = [
       { name: 'React', href: '/realisations/stage-gestion-cles-andelys' },
       { name: 'TanStack Start', href: '/realisations/stage-gestion-cles-andelys' },
       { name: 'PHP / Symfony', href: '/realisations/stage-gestion-entretiens-professionnels' },
+      { name: 'Twig', href: '/realisations/stage-gestion-budget-andelys' },
       { name: 'Astro', href: 'https://openflux.erwancodes.me/' },
     ],
     evidence: { label: t("Voir les projets des Andelys"), href: '/stage#stage-1' },
@@ -90,6 +91,7 @@ const skillGroups = [
     title: t("Données & persistance"),
     description: t("Conception de bases relationnelles, requêtes SQL et persistance des données."),
     skills: [
+      { name: t("Langage SQL"), href: '/realisations/tp-sql-base-films' },
       { name: 'PostgreSQL', href: '/realisations/stage-gestion-budget-andelys' },
       { name: 'SQL Server / T-SQL', href: '/realisations/tp-sql-base-films' },
       { name: 'Prisma', href: '/realisations/stage-gestion-cles-andelys' },
@@ -111,6 +113,8 @@ const skillGroups = [
     evidence: { label: t("Voir mes projets publiés"), href: 'https://github.com/ErwanCodes' },
   },
 ];
+
+const stageTechno = ['React', 'TanStack Start', 'Prisma', 'PHP / Symfony', 'Twig', 'PostgreSQL', 'Docker', 'Git'];
 
 const otherExperiences = [
   { title: t("Stagiaire — ECAM"), period: t("Mars — Avril 2024"), place: t("Valdemoro, Madrid, Espagne"), detail: t("Maintenance informatique, fibre optique et configuration d’équipements.") },
@@ -148,21 +152,23 @@ const otherExperiences = [
     <div class="flex items-end justify-between gap-3"><div><p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">{t("Parcours")}</p><h2 class="mt-2 text-xl font-semibold tracking-tight">{t("Formations")}</h2></div><span class="font-mono text-xs text-muted-foreground">2022 — 2027</span></div>
     <div class="mt-5 grid gap-3 sm:grid-cols-2">
       <article class="rounded-lg border border-border bg-card p-5"><p class="font-mono text-xs text-muted-foreground">{t("2025 — 2027 · En cours")}</p><h3 class="mt-2 font-medium">{t("BTS Services Informatiques aux Organisations")}</h3><p class="mt-1 text-sm text-muted-foreground">{t("Option SLAM · Le Mesnil-Esnard, France")}</p></article>
-      <article class="rounded-lg border border-border bg-card p-5"><p class="font-mono text-xs text-muted-foreground">2022 — 2025</p><h3 class="mt-2 font-medium">{t("Bac Pro Systèmes Numériques")}</h3><p class="mt-1 text-sm text-muted-foreground">{t("Option RISC · Le Mesnil-Esnard, France")}</p></article>
+      <article class="rounded-lg border border-border bg-card p-5"><p class="font-mono text-xs text-muted-foreground">{t("2022 — 2025 · Obtenu en 2025")}</p><h3 class="mt-2 font-medium">{t("Bac Pro Systèmes Numériques")}</h3><p class="mt-1 text-sm text-muted-foreground">{t("Option RISC · Le Mesnil-Esnard, France")}</p></article>
     </div>
   </section>
 
   <section id="stages" class="scroll-mt-6 border-t border-border py-10">
-    <div class="flex flex-wrap items-end justify-between gap-3"><div><p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">{t("Expériences en entreprise")}</p><h2 class="mt-2 text-xl font-semibold tracking-tight">{t("Stages")}</h2></div><a href="/stage" class="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground">{t("Voir la page Stage →")}</a></div>
+    <div class="flex flex-wrap items-end justify-between gap-3"><div><p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">{t("Expériences en entreprise")}</p><h2 class="mt-2 text-xl font-semibold tracking-tight">{t("Stages et expériences professionnelles")}</h2></div><a href="/stage" class="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground">{t("Voir la page Stage →")}</a></div>
     <div class="mt-5 grid gap-3 sm:grid-cols-2">
       {stages.map((stage, index) => (
         <div class="group rounded-lg border border-border bg-card p-5">
           <div class="flex items-start justify-between gap-3"><div><p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">{t(stage.eyebrow)}</p><h3 class="mt-2 font-medium group-hover:text-foreground">{t(stage.organization)}</h3></div><span class="font-mono text-[10px] text-muted-foreground">{t(stage.period)}</span></div>
           <p class="mt-2 text-sm text-muted-foreground">{t(stage.title)} · {stage.location}</p>
+          {index === 0 && <div class="mt-3 flex flex-wrap gap-1.5" aria-label={t("Environnement technologique")}>{stageTechno.map((x) => <span class="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">{x}</span>)}</div>}
           {index === 0 && <p class="mt-3 text-xs text-muted-foreground">{t("3 réalisations professionnelles rattachées au stage")}</p>}
           {index === 0 && <a href="/stage" class="mt-4 inline-flex text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">{t("Découvrir le stage →")}</a>}
         </div>
       ))}
+      {otherExperiences.map((experience) => <article class="rounded-lg border border-border bg-card p-5"><div class="flex flex-wrap items-baseline justify-between gap-2"><p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">{t("Stage de Bac Pro")}</p><span class="font-mono text-[10px] text-muted-foreground">{experience.period}</span></div><h3 class="mt-2 font-medium">{experience.title}</h3><p class="mt-1 font-mono text-[10px] text-muted-foreground">{experience.place}</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">{experience.detail}</p></article>)}
     </div>
   </section>
 
@@ -202,6 +208,7 @@ const otherExperiences = [
         <a href={outil.url} target="_blank" rel="noopener noreferrer" class="group rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent"><div class="flex items-center justify-between gap-2"><h3 class="font-medium group-hover:text-foreground">{outil.nom}</h3><span class="font-mono text-[10px] text-muted-foreground">{dataText(outil.categorie)}</span></div><p class="mt-2 text-xs leading-relaxed text-muted-foreground">{dataText(outil.description)}</p></a>
       ))}
     </div>
+    <a href="https://helios.erwanx.com/" target="_blank" rel="noopener noreferrer" class="group mt-3 flex items-center justify-between gap-3 rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent"><div><p class="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">{lang === 'en' ? 'Watch put into practice' : 'Mise en application de la veille'}</p><h3 class="mt-1 font-medium">Helios</h3><p class="mt-1 text-xs leading-relaxed text-muted-foreground">{lang === 'en' ? 'An autonomous Mars rover driven by AI (Claude + Jev) on real NASA terrain of Jezero crater.' : 'Rover martien autonome piloté par l’IA (Claude + Jev) sur le vrai relief NASA du cratère Jezero.'}</p></div><span class="font-mono text-xs text-muted-foreground" aria-hidden="true">↗</span></a>
   </section>
 
   {repos.length > 0 && (
@@ -215,10 +222,6 @@ const otherExperiences = [
     </section>
   )}
 
-  <section class="border-t border-border py-10">
-    <div class="flex items-end justify-between gap-3"><div><p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">{t("Parcours complémentaire")}</p><h2 class="mt-2 text-xl font-semibold tracking-tight">{t("Autres expériences")}</h2></div><a href="/stage" class="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground">{t("Voir les stages →")}</a></div>
-    <div class="mt-5 grid gap-3 sm:grid-cols-2">{otherExperiences.map((experience) => <article class="rounded-lg border border-border bg-card p-4"><div class="flex flex-wrap items-baseline justify-between gap-2"><h3 class="font-medium">{experience.title}</h3><span class="font-mono text-[10px] text-muted-foreground">{experience.period}</span></div><p class="mt-1 font-mono text-[10px] text-muted-foreground">{experience.place}</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">{experience.detail}</p></article>)}</div>
-  </section>
 
   <section class="border-t border-border py-10">
     <h2 class="text-xl font-semibold tracking-tight">{t("Centres d’intérêt")}</h2>

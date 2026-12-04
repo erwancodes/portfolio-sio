@@ -46,10 +46,13 @@ export const stages: StageExperience[] = [
         title: 'Journaliser une remise ou un retour',
         source: 'Gestion_clés/src/server/keys.server.ts',
         language: 'TypeScript',
-        code: `async function recordAudit(client, input) {
+        code: `// Enregistre chaque remise ou retour de cle dans le journal d'audit
+async function recordAudit(client, input) {
+  // Nom de l'agent nettoye et limite a 120 caracteres (valeur par defaut si absent)
   const agent = (input.agent ?? '').trim().slice(0, 120)
     || 'Agent non identifie'
 
+  // Insertion en base via Prisma : action, cle concernee, details et auteur
   await client.auditLog.create({
     data: {
       action: input.action,
@@ -66,13 +69,15 @@ export const stages: StageExperience[] = [
         title: 'Faire progresser le workflow',
         source: 'Gestion des Entretiens Professionnels/src/Service/WorkflowService.php',
         language: 'PHP',
-        code: `public function prochainStatut(Fiche $fiche): ?FicheStatut
+        code: `// Renvoie l'etape suivante du circuit de signature d'une fiche d'entretien
+public function prochainStatut(Fiche $fiche): ?FicheStatut
 {
-    $ordre = FicheStatut::ordre();
-    $position = $fiche->getStatut()->position();
+    $ordre = FicheStatut::ordre();               // ordre officiel des etapes
+    $position = $fiche->getStatut()->position(); // etape actuelle de la fiche
 
     for ($i = $position + 1, $n = count($ordre); $i < $n; ++$i) {
         $candidat = $ordre[$i];
+        // Le visa N+3 est saute quand il ne s'applique pas a l'agent
         if (FicheStatut::VISA_N3 === $candidat
             && !$fiche->isN3Applicable()) {
             continue;
@@ -80,7 +85,7 @@ export const stages: StageExperience[] = [
         return $candidat;
     }
 
-    return null;
+    return null; // fin du circuit : la fiche est terminee
 }`,
       },
       {
@@ -88,11 +93,13 @@ export const stages: StageExperience[] = [
         title: 'Préparer la liste budgétaire',
         source: 'Gestion_Budget_LesAndelys/src/Controller/LigneBudgetaireController.php',
         language: 'PHP',
-        code: `$qb = $repo->createQueryBuilder('l')
+        code: `// Liste des lignes budgetaires avec leur section et leurs montants (une seule requete)
+$qb = $repo->createQueryBuilder('l')
     ->leftJoin('l.section', 's')->addSelect('s')
     ->leftJoin('l.montants', 'm')->addSelect('m')
     ->orderBy('l.updatedAt', 'DESC');
 
+// Filtre optionnel par statut, avec parametre lie (protection contre l'injection SQL)
 if ($statut = $request->query->get('statut')) {
     $qb->andWhere('l.statut = :statut')
        ->setParameter('statut', $statut);
