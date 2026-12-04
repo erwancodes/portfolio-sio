@@ -30,7 +30,7 @@ export interface Outil {
   url?: string;
   description: string;
   retourExperience?: string;
-  /** Retour d'experience structure : ce qui marche, les limites, le verdict. */
+  /** Retour d'expérience structuré : ce qui marche, les limites, le verdict. */
   rex?: { pointsForts: string[]; limites: string[]; verdict: string };
   /** Mois du test pour les outils mensuels, ex: "mars 2026". */
   moisTeste?: string;
@@ -40,7 +40,7 @@ export interface MiseEnOeuvre {
   titre: string;
   description: string;
   lien?: { label: string; href: string };
-  /** Lien entre la mise en application et les actualites de la veille. */
+  /** Lien entre la mise en application et les actualités de la veille. */
   lienVeille?: string[];
   stack?: string[];
 }
@@ -79,11 +79,11 @@ export const outils: Outil[] = [
     rex: {
       pointsForts: [
         "Lecture rapide de plusieurs dizaines d'articles par jour depuis une seule interface",
-        "Tags et dossiers par bornage : je range chaque news dans B1 ou B2 des la lecture",
+        "Tags et dossiers par bornage : je range chaque news dans B1 ou B2 dès la lecture",
       ],
       limites: [
-        "Les meilleurs filtres (assistant IA Leo) sont reserves a la version payante",
-        "Beaucoup de bruit si les sources ne sont pas triees regulierement",
+        "Les meilleurs filtres (assistant IA Leo) sont réservés à la version payante",
+        "Beaucoup de bruit si les sources ne sont pas triées régulièrement",
       ],
       verdict: "Outil principal de ma veille, conserve en permanence.",
     },
@@ -99,14 +99,14 @@ export const outils: Outil[] = [
       "Complementaire de Feedly : capte les annonces presse et les publications hors blogs RSS.",
     rex: {
       pointsForts: [
-        "Capte les communiques de presse et articles hors flux RSS",
-        "Configuration en deux minutes, alertes recues directement par email",
+        "Capte les communiqués de presse et articles hors flux RSS",
+        "Configuration en deux minutes, alertes reçues directement par email",
       ],
       limites: [
-        "Beaucoup de faux positifs sur des mots-cles generiques comme « robot »",
-        "Pas de tri ni de priorisation des resultats",
+        "Beaucoup de faux positifs sur des mots-clés génériques comme « robot »",
+        "Pas de tri ni de priorisation des résultats",
       ],
-      verdict: "Conserve en complement de Feedly, avec des mots-cles precis.",
+      verdict: "Conservé en complément de Feedly, avec des mots-clés précis.",
     },
   },
   {
@@ -115,19 +115,19 @@ export const outils: Outil[] = [
     categorie: 'Moteur de recherche IA',
     url: 'https://www.perplexity.ai/',
     description:
-      "Recherche assistee par IA pour croiser rapidement plusieurs sources, obtenir des pistes documentees et verifier la pertinence d'une actualite avant de l'integrer a la veille.",
+      "Recherche assistee par IA pour croiser rapidement plusieurs sources, obtenir des pistes documentees et verifier la pertinence d'une actualite avant de l'integrer à la veille.",
     retourExperience:
       "Utile pour gagner du temps sur la phase de qualification : je l'utilise comme point de depart, puis je verifie les sources primaires avant de retenir une news.",
     rex: {
       pointsForts: [
         "Croise plusieurs sources en une seule recherche et cite ses liens",
-        "Gain de temps pour qualifier une news avant de l'ajouter a la veille",
+        "Gain de temps pour qualifier une news avant de l'ajouter à la veille",
       ],
       limites: [
-        "Peut resumer de facon approximative ou se tromper de date",
+        "Peut résumer de façon approximative ou se tromper de date",
         "Ne remplace jamais la lecture de la source primaire",
       ],
-      verdict: "Conserve pour la qualification, toujours avec verification de la source.",
+      verdict: "Conservé pour la qualification, toujours avec vérification de la source.",
     },
   },
   {
@@ -142,14 +142,14 @@ export const outils: Outil[] = [
     moisTeste: 'mars 2026',
     rex: {
       pointsForts: [
-        "Outil que j'ai developpe moi-meme : categories adaptees a mes deux bornages",
-        "Mise a jour automatique chaque jour via GitHub Actions, sans intervention",
+        "Outil que j'ai développé moi-même : catégories adaptées à mes deux bornages",
+        "Mise à jour automatique chaque jour via GitHub Actions, sans intervention",
       ],
       limites: [
-        "Maintenance a ma charge (flux casses, mises a jour)",
+        "Maintenance à ma charge (flux cassés, mises à jour)",
         "Pas d'application mobile",
       ],
-      verdict: "Conserve pour le bornage 1 ; bon exercice de mise en production.",
+      verdict: "Conservé pour le bornage 1 ; bon exercice de mise en production.",
     },
   },
   {
@@ -160,31 +160,31 @@ export const outils: Outil[] = [
     description:
       "Agregateur concurrent de Feedly avec regles de filtrage avancees et detection de doublons.",
     retourExperience:
-      "Plus puissant que Feedly sur le filtrage, mais ergonomie moins immediate. Conserve pour les recherches multi-sources.",
+      "Plus puissant que Feedly sur le filtrage, mais ergonomie moins immédiate. Conservé pour les recherches multi-sources.",
     moisTeste: 'avril 2026',
     rex: {
       pointsForts: [
-        "Regles de filtrage plus fines que Feedly (mots-cles, exclusions)",
-        "Detection des doublons quand une meme annonce est reprise par plusieurs medias",
+        "Règles de filtrage plus fines que Feedly (mots-clés, exclusions)",
+        "Détection des doublons quand une même annonce est reprise par plusieurs médias",
       ],
       limites: [
-        "Ergonomie moins immediate que Feedly",
-        "Fonctions avancees limitees en version gratuite",
+        "Ergonomie moins immédiate que Feedly",
+        "Fonctions avancées limitées en version gratuite",
       ],
-      verdict: "Garde pour les recherches multi-sources ; Feedly reste l'outil quotidien.",
+      verdict: "Gardé pour les recherches multi-sources ; Feedly reste l'outil quotidien.",
     },
   },
 ];
 
 export const misesEnOeuvre: MiseEnOeuvre[] = [
   {
-    titre: "Helios — rover martien autonome pilote par l'IA",
+    titre: "Helios — rover martien autonome piloté par l'IA",
     description:
-      "Helios est la mise en application concrete de ma veille sur la robotique et les world models. Le visiteur joue le centre de controle sur Terre : il envoie une mission en langage naturel a un rover pose sur un vrai terrain martien (cratere Jezero, donnees de relief de la NASA). A cause du delai Terre-Mars (4 a 24 minutes), le rover ne peut pas etre pilote en direct : il doit voir, planifier, decider et agir seul.\n\nLe projet reprend en miniature la tendance suivie dans ma veille : les modeles vision -> raisonnement -> action. Deux IA se partagent le travail : Claude joue le cerveau lent (il analyse la camera, planifie la mission et ecrit le journal de bord) et Jev joue les reflexes rapides (continuer ou rentrer selon la batterie, contourner un obstacle, s'abriter d'une tempete). Le rover fonctionne a l'energie solaire : il faut gerer la batterie et rentrer avant la nuit martienne.",
+      "Helios est la mise en application concrète de ma veille sur la robotique et les world models. Le visiteur joue le centre de contrôle sur Terre : il envoie une mission en langage naturel à un rover posé sur un vrai terrain martien (cratère Jezero, données de relief de la NASA). À cause du délai Terre-Mars (4 à 24 minutes), le rover ne peut pas être piloté en direct : il doit voir, planifier, décider et agir seul.\n\nLe projet reprend en miniature la tendance suivie dans ma veille : les modèles vision → raisonnement → action. Deux IA se partagent le travail : Claude joue le cerveau lent (il analyse la caméra, planifie la mission et écrit le journal de bord) et Jev joue les réflexes rapides (continuer ou rentrer selon la batterie, contourner un obstacle, s'abriter d'une tempête). Le rover fonctionne à l'énergie solaire : il faut gérer la batterie et rentrer avant la nuit martienne.",
     lien: { label: 'Ouvrir Helios', href: 'https://helios.erwanx.com/' },
     lienVeille: [
-      "World models et simulation pour entrainer les robots (bornage 2 : NVIDIA Cosmos, Genie, World Labs Atlas)",
-      "Modeles vision-langage-action des humanoides (bornage 1 : Figure Helix, Generalist, Xiaomi)",
+      "World models et simulation pour entraîner les robots (bornage 2 : NVIDIA Cosmos, Genie, World Labs Atlas)",
+      "Modèles vision-langage-action des humanoïdes (bornage 1 : Figure Helix, Generalist, Xiaomi)",
     ],
     stack: ['TanStack Start', 'Three.js', 'Convex', 'Cloudflare Workers', 'OpenRouter (Claude + Jev)', 'Donnees NASA'],
   },
@@ -198,7 +198,7 @@ export const articles: Article[] = [
     tag: 'Humanoide',
     bornage: 'Bornage 1 — Startups robotique & open source humanoide',
     bornageId: 'B1',
-    summary: "Tesla a lance la production a grande echelle de son robot humanoide Optimus Gen3, avec une IA embarquee capable de gerer le centre de masse pour une marche fluide et des taches logistiques autonomes.",
+    summary: "Tesla a lance la production a grande echelle de son robot humanoide Optimus Gen3, avec une IA embarquee capable de gérer le centre de masse pour une marche fluide et des taches logistiques autonomes.",
     description: `Tesla a officiellement lance la production a grande echelle de son robot humanoide Optimus Gen3. L'IA embarquee permet desormais une gestion autonome du centre de masse pour une marche fluide et l'execution de taches logistiques complexes sans intervention humaine.
 
 L'objectif affiche est un cout inferieur a 20 000 $ pour une integration massive en milieu industriel. Cette avancee represente un tournant majeur dans la robotique humanoide, passant du stade de prototype a celui de produit industriel deployable a grande echelle.
@@ -221,7 +221,7 @@ Le robot est concu pour effectuer des taches repetitives et physiquement exigean
     tag: 'IA & Robotique',
     bornage: 'Bornage 2 — World Models IA : comprendre le monde physique pour la robotique',
     bornageId: 'B2',
-    summary: "Google DeepMind a presente Genie 3, un world model capable de generer des environnements de simulation pour entrainer des robots de maniere infinie sans environnement physique reel.",
+    summary: "Google DeepMind a presente Genie 3, un world model capable de generer des environnements de simulation pour entraîner des robots de maniere infinie sans environnement physique reel.",
     description: `Google DeepMind a presente Genie 3, un world model capable de generer des environnements de simulation interactifs et realistes pour entrainer des robots de maniere infinie. Grace a l'IA, les robots peuvent s'entrainer dans des milliers de scenarios synthetiques sans necessiter d'environnement physique reel.
 
 Cette approche accelere considerablement l'apprentissage par renforcement : la ou un robot aurait besoin de semaines d'essais en conditions reelles, Genie 3 permet de simuler ces experiences a grande echelle et a moindre cout.
@@ -267,7 +267,7 @@ L'initiative illustre la montee en puissance des acteurs industriels traditionne
     tag: 'IA & Robotique',
     bornage: 'Bornage 2 — World Models IA : comprendre le monde physique pour la robotique',
     bornageId: 'B2',
-    summary: "NVIDIA a presente Cosmos, une plateforme de world models permettant aux robots de mieux comprendre les lois du monde physique grace a la simulation et aux donnees synthetiques.",
+    summary: "NVIDIA a presente Cosmos, une plateforme de world models permettant aux robots de mieux comprendre les lois du monde physique grace a la simulation et aux données synthetiques.",
     description: `NVIDIA a presente Cosmos, une plateforme de world models pensee pour la Physical AI. L'objectif est de permettre aux robots de mieux comprendre les lois du monde physique grace a la simulation, aux donnees synthetiques et a des modeles capables d'anticiper les consequences d'une action.
 
 Les world models representent une avancee majeure : au lieu d'apprendre uniquement par essai-erreur dans le monde reel, les robots peuvent s'entrainer dans des simulations haute-fidelite generees par Cosmos, reduisant drastiquement le temps et le cout d'apprentissage.
@@ -382,7 +382,7 @@ Les World Models peuvent aider un robot a anticiper une trajectoire, comprendre 
     tag: 'Humanoide',
     bornage: 'Bornage 1 - Startups robotique & open source humanoide',
     bornageId: 'B1',
-    summary: "Robot Magazine analyse la trajectoire de Figure AI, startup valorisee 39 milliards de dollars, qui veut industrialiser des robots humanoides capables d'agir dans les usines, la logistique puis les environnements domestiques.",
+    summary: "Robot Magazine analyse la trajectoire de Figure AI, startup valorisee 39 milliards de dollars, qui veut industrialiser des robots humanoïdes capables d'agir dans les usines, la logistique puis les environnements domestiques.",
     description: `Robot Magazine revient sur la progression de Figure AI, fondee en 2022 par Brett Adcock, et sur son ambition de placer des robots humanoides generalistes dans les usines, les entrepots puis, a terme, dans les maisons. L'entreprise illustre la bascule de la robotique humanoide vers une logique industrielle : levees de fonds massives, pilotes chez BMW et construction d'une usine dediee a la production de robots.
 
 L'article met en avant Figure 02 comme premier deploiement industriel significatif, avec des tests prolonges dans l'usine BMW de Spartanburg, puis Figure 03 comme generation pensee pour des usages plus larges. La partie IA repose sur Helix, un modele Vision-Language-Action embarque qui transforme les images et les consignes en commandes motrices sans pipeline robotique classique.
@@ -405,7 +405,7 @@ L'enjeu depasse la demonstration : une startup humanoide doit aussi prouver sa c
     tag: 'Humanoide',
     bornage: 'Bornage 1 - Startups robotique & open source humanoide',
     bornageId: 'B1',
-    summary: "A VivaTech 2026, les demonstrations de robots humanoides ont confirme la montee en maturite de l'Embodied AI, avec des cas d'usage plus concrets pour l'industrie, la logistique et la maintenance.",
+    summary: "A VivaTech 2026, les demonstrations de robots humanoïdes ont confirme la montee en maturite de l'Embodied AI, avec des cas d'usage plus concrets pour l'industrie, la logistique et la maintenance.",
     description: `Robot Magazine presente VivaTech 2026 comme une edition charniere pour la robotique humanoide. Les demonstrations observees les 17 et 18 juin a Paris montrent des robots capables de marcher, manipuler des objets, interagir avec des humains et viser des taches professionnelles concretes.
 
 L'article insiste sur l'Embodied AI : l'IA ne reste plus seulement dans les logiciels, elle s'incarne dans des machines capables d'agir dans le monde physique. Des plateformes comme KANGAROO de PAL Robotics illustrent la volonte europeenne de rester presente dans cette course, avec une approche tournee vers les usages industriels, logistiques et scientifiques.
@@ -428,7 +428,7 @@ Les entreprises cherchent a demontrer un retour sur investissement face a la pen
     tag: 'Open source',
     bornage: 'Bornage 1 — Startups robotique & open source humanoide',
     bornageId: 'B1',
-    summary: "Alia Humanoid documente un nouveau jalon de son humanoide open source : la boucle de controle de la cheville a ete validee sur banc a 625 Hz, avec des ameliorations du suivi des articulations et du demarrage a chaud.",
+    summary: "Alia Humanoid documente un nouveau jalon de son humanoide open source : la boucle de contrôle de la cheville a ete validee sur banc a 625 Hz, avec des ameliorations du suivi des articulations et du demarrage a chaud.",
     description: `Alia Humanoid documente publiquement un nouveau jalon de son humanoide open source. La boucle de controle de la cheville a ete validee sur banc a 625 Hz, avec des ameliorations du suivi des articulations, du demarrage a chaud et de la securite du mouvement.
 
 Le projet publie aussi une note technique sur la reconstruction deterministe des offsets au demarrage et fait evoluer le logiciel vers une licence GPLv3. La feuille de route prevoit une ouverture progressive des composants mecaniques, des STL aux futures sources CAD.
@@ -497,7 +497,7 @@ Le world model devient une brique directement reliee au controle et a la planifi
     tag: 'Humanoide',
     bornage: 'Bornage 1 — Startups robotique & open source humanoide',
     bornageId: 'B1',
-    summary: "XPENG annonce une levee de plus de 900 millions de dollars pour accelerer la production de ses robots humanoides et les iterations de ses modeles de Physical AI.",
+    summary: "XPENG annonce une levee de plus de 900 millions de dollars pour accelerer la production de ses robots humanoïdes et les iterations de ses modèles de Physical AI.",
     description: `XPENG annonce une levee de plus de 900 millions de dollars pour son activite robotique, valorisee a plus de 6,3 milliards de dollars. Ce financement doit accelerer la production de robots humanoides et les iterations de ses modeles de Physical AI.
 
 Le robot humanoide XPENG IRON est developpe comme une plateforme generaliste : il combine une architecture mecanique integree, 76 degres de liberte et une informatique embarquee fondee sur trois puces Turing AI. XPENG vise une production de masse d ici la fin de 2026.
@@ -636,7 +636,7 @@ Genie 4 est pour l'instant un apercu de recherche reserve a des testeurs selecti
     bornage: 'Bornage 1 — Startups robotique & open source humanoide',
     bornageId: 'B1',
     summary: "La startup Agility Robotics, qui fabrique l'humanoide Digit, fait ses debuts au Nasdaq sous le symbole AGLT apres sa fusion avec le SPAC Churchill Capital Corp XI.",
-    description: `Agility Robotics a fait ses debuts au Nasdaq le 5 novembre 2026, sous le symbole AGLT. L'entreprise devient le premier fabricant d'humanoides "pure player" cote aux Etats-Unis. L'introduction passe par une fusion avec le SPAC Churchill Capital Corp XI, approuvee par ses actionnaires le 2 novembre et finalisee le 4 novembre.
+    description: `Agility Robotics a fait ses debuts au Nasdaq le 5 novembre 2026, sous le symbole AGLT. L'entreprise devient le premier fabricant d'humanoïdes "pure player" cote aux Etats-Unis. L'introduction passe par une fusion avec le SPAC Churchill Capital Corp XI, approuvee par ses actionnaires le 2 novembre et finalisee le 4 novembre.
 
 L'operation apporte environ 465 millions de dollars bruts : environ 164 millions issus du SPAC apres rachats, 201 millions d'un placement prive mene par Foxconn, et 100 millions leves juste apres l'annonce. L'action a ouvert a 11,26 dollars, au-dessus du prix de reference de 10 dollars.
 
@@ -659,7 +659,7 @@ Agility fabrique Digit, un humanoide deja deploye en logistique, notamment chez 
     bornage: 'Bornage 2 — World Models IA pour la robotique',
     bornageId: 'B2',
     summary: "Runway rend disponible Praxis-1, un modele de 27 milliards de parametres qui predit a la fois la video et les actions d'un robot, publie en poids ouverts sous licence Apache 2.0.",
-    description: `Runway, connu pour ses modeles de generation video, a publie Praxis-1 le 11 novembre 2026. C'est un "world action model" : un modele mixture-of-experts de 27 milliards de parametres qui predit en meme temps la suite d'une video et les actions que le robot doit faire.
+    description: `Runway, connu pour ses modèles de generation video, a publie Praxis-1 le 11 novembre 2026. C'est un "world action model" : un modele mixture-of-experts de 27 milliards de parametres qui predit en meme temps la suite d'une video et les actions que le robot doit faire.
 
 Les poids sont ouverts sous licence Apache 2.0, usage commercial compris, avec le code d'inference et de fine-tuning. Le modele est disponible sur GitHub et Hugging Face avec support LeRobot, et tourne sur GPU NVIDIA comme sur Jetson Thor. Noble Machines, Standard Bots et Ultra sont partenaires de lancement.
 
