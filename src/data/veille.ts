@@ -556,6 +556,52 @@ Genie 4 est pour l'instant un apercu de recherche reserve a des testeurs selecti
       { aspect: 'Limite', detail: 'Apercu de recherche ; demonstrations sans evaluation chiffree' },
     ],
   },
+  {
+    slug: 'agility-robotics-nasdaq-aglt-novembre-2026',
+    title: 'Agility Robotics entre en bourse : premier fabricant d humanoides cote aux Etats-Unis',
+    date: '2026-11-05',
+    tag: 'Humanoide',
+    bornage: 'Bornage 1 — Startups robotique & open source humanoide',
+    bornageId: 'B1',
+    summary: "La startup Agility Robotics, qui fabrique l'humanoide Digit, fait ses debuts au Nasdaq sous le symbole AGLT apres sa fusion avec le SPAC Churchill Capital Corp XI.",
+    description: `Agility Robotics a fait ses debuts au Nasdaq le 5 novembre 2026, sous le symbole AGLT. L'entreprise devient le premier fabricant d'humanoides "pure player" cote aux Etats-Unis. L'introduction passe par une fusion avec le SPAC Churchill Capital Corp XI, approuvee par ses actionnaires le 2 novembre et finalisee le 4 novembre.
+
+L'operation apporte environ 465 millions de dollars bruts : environ 164 millions issus du SPAC apres rachats, 201 millions d'un placement prive mene par Foxconn, et 100 millions leves juste apres l'annonce. L'action a ouvert a 11,26 dollars, au-dessus du prix de reference de 10 dollars.
+
+Agility fabrique Digit, un humanoide deja deploye en logistique, notamment chez GXO. Pour le bornage 1, c'est une etape importante : une startup humanoide passe du capital-risque aux marches publics. Il faudra suivre le cours et les resultats financiers, car les volumes de deploiement restent modestes face a la valorisation.`,
+    source: 'https://gcn.com/humanoid-robot-agility-robotics-becomes-first/23082/',
+    sourceLabel: 'GCN',
+    pdf: '/pdfs/news_novembre_20_agility_nasdaq.pdf',
+    keyPoints: [
+      { aspect: 'Acteur', detail: 'Agility Robotics, fabricant de l humanoide Digit' },
+      { aspect: 'Operation', detail: 'Fusion avec le SPAC Churchill Capital Corp XI, cotation Nasdaq AGLT le 5 novembre' },
+      { aspect: 'Financement', detail: 'Environ 465 M$ bruts, dont un placement prive mene par Foxconn' },
+      { aspect: 'Limite', detail: 'Valorisation elevee face a des deploiements encore limites' },
+    ],
+  },
+  {
+    slug: 'runway-praxis-1-world-action-model-novembre-2026',
+    title: 'Praxis-1 : Runway publie en open source un world action model pour robots',
+    date: '2026-11-11',
+    tag: 'World model',
+    bornage: 'Bornage 2 — World Models IA pour la robotique',
+    bornageId: 'B2',
+    summary: "Runway rend disponible Praxis-1, un modele de 27 milliards de parametres qui predit a la fois la video et les actions d'un robot, publie en poids ouverts sous licence Apache 2.0.",
+    description: `Runway, connu pour ses modeles de generation video, a publie Praxis-1 le 11 novembre 2026. C'est un "world action model" : un modele mixture-of-experts de 27 milliards de parametres qui predit en meme temps la suite d'une video et les actions que le robot doit faire.
+
+Les poids sont ouverts sous licence Apache 2.0, usage commercial compris, avec le code d'inference et de fine-tuning. Le modele est disponible sur GitHub et Hugging Face avec support LeRobot, et tourne sur GPU NVIDIA comme sur Jetson Thor. Noble Machines, Standard Bots et Ultra sont partenaires de lancement.
+
+Runway annonce 46,2 % de reussite sur le benchmark RoboLab-120, devant Cosmos3 Nano et pi0.5. Ces chiffres viennent de Runway, et l'article note des affirmations contradictoires sur son classement. Pour le bornage 2, c'est un signal fort : un acteur de la video generative transforme son savoir-faire en world model pour la robotique, en open source.`,
+    source: 'https://www.therobotreport.com/runways-praxis-1-world-action-model-for-robotics-is-now-available/',
+    sourceLabel: 'The Robot Report',
+    pdf: '/pdfs/news_novembre_21_runway_praxis_1.pdf',
+    keyPoints: [
+      { aspect: 'Acteur', detail: 'Runway, specialiste de la video generative' },
+      { aspect: 'Modele', detail: 'MoE de 27 Md de parametres, predit video et actions ensemble' },
+      { aspect: 'Ouverture', detail: 'Poids Apache 2.0, GitHub, Hugging Face et LeRobot' },
+      { aspect: 'Limite', detail: 'Benchmarks annonces par Runway ; classement RoboLab contradictoire' },
+    ],
+  },
 ];
 
 export function formatDate(dateStr: string): string {
