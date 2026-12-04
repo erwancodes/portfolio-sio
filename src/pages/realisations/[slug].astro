@@ -4,6 +4,8 @@ import ImageLightbox from '../../components/ImageLightbox.astro';
 import {
   realisations,
   competenceByCode,
+  competenceCodeOf,
+  competencesOf,
   sousCompetenceByCode,
 } from '../../data/realisations';
 import { frenchText } from '../../text';
@@ -18,9 +20,7 @@ export const getStaticPaths: GetStaticPaths = () => {
 
 const { realisation } = Astro.props;
 
-const competencesMobilisees = Array.from(
-  new Set(realisation.sousCompetences.map((code) => code.split('.')[0]))
-)
+const competencesMobilisees = competencesOf(realisation)
   .map((code) => competenceByCode(code))
   .filter(Boolean);
 
@@ -84,21 +84,21 @@ const hasDetails = Boolean(realisation.contexte && realisation.environnementTech
       <div class="mt-4 space-y-3">
         {competencesMobilisees.map((comp) => {
           const subsActives = realisation.sousCompetences
-            .filter((code) => code.startsWith(`${comp.code}.`))
+            .filter((code) => competenceCodeOf(code) === comp.code)
             .map((code) => sousCompetenceByCode(code))
             .filter(Boolean);
           return (
             <div class="rounded-lg border border-border p-4">
               <div class="flex items-start gap-3">
                 <span class="inline-flex flex-shrink-0 items-center rounded border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
-                  {comp.code.replace(/^B/, 'C')}
+                  {comp.code}
                 </span>
                 <div class="min-w-0">
                   <h3 class="font-medium leading-snug">{frenchText(comp.title)}</h3>
                   <ul class="mt-2 space-y-1">
                     {subsActives.map((sub) => (
                       <li class="flex items-start gap-2 text-sm text-muted-foreground">
-                        <span class="font-mono text-[10px] text-foreground">{sub.code.replace(/^B/, 'C')}</span>
+                        <span aria-hidden="true">–</span>
                         <span>{frenchText(sub.label)}</span>
                       </li>
                     ))}

@@ -33,7 +33,7 @@ export interface Realisation {
   type: TypeRealisation;
   periode?: string;
   resume?: string;
-  /** Codes des sous-competences B1 mobilisees, ex: ["B1.1", "B2.3"] */
+  /** Activites du referentiel mobilisees, au format "B1.x-y" : competence officielle B1.x (B1.1 a B1.6), activite n°y de cette competence. */
   sousCompetences: string[];
   /** Histoire de la RP : problematique, besoin, environnement humain. */
   contexte?: string;
@@ -45,61 +45,61 @@ export interface Realisation {
 
 export const competencesB1: Competence[] = [
   {
-    code: 'B1',
+    code: 'B1.1',
     title: 'Gerer le patrimoine informatique',
     sousCompetences: [
-      { code: 'B1.1', label: 'Recenser et identifier les ressources numeriques' },
-      { code: 'B1.2', label: 'Exploiter des referentiels, normes et standards adoptes par le prestataire informatique' },
-      { code: 'B1.3', label: "Mettre en place et verifier les niveaux d'habilitation associes a un service" },
-      { code: 'B1.4', label: "Verifier les conditions de la continuite d'un service informatique" },
-      { code: 'B1.5', label: 'Gerer des sauvegardes' },
-      { code: 'B1.6', label: "Verifier le respect des regles d'utilisation des ressources numeriques" },
+      { code: 'B1.1-1', label: 'Recenser et identifier les ressources numeriques' },
+      { code: 'B1.1-2', label: 'Exploiter des referentiels, normes et standards adoptes par le prestataire informatique' },
+      { code: 'B1.1-3', label: "Mettre en place et verifier les niveaux d'habilitation associes a un service" },
+      { code: 'B1.1-4', label: "Verifier les conditions de la continuite d'un service informatique" },
+      { code: 'B1.1-5', label: 'Gerer des sauvegardes' },
+      { code: 'B1.1-6', label: "Verifier le respect des regles d'utilisation des ressources numeriques" },
     ],
   },
   {
-    code: 'B2',
+    code: 'B1.2',
     title: "Repondre aux incidents et aux demandes d'assistance et d'evolution",
     sousCompetences: [
-      { code: 'B2.1', label: 'Collecter, suivre et orienter des demandes' },
-      { code: 'B2.2', label: 'Traiter des demandes concernant les services reseau et systeme, applicatifs' },
-      { code: 'B2.3', label: 'Traiter des demandes concernant les applications' },
+      { code: 'B1.2-1', label: 'Collecter, suivre et orienter des demandes' },
+      { code: 'B1.2-2', label: 'Traiter des demandes concernant les services reseau et systeme, applicatifs' },
+      { code: 'B1.2-3', label: 'Traiter des demandes concernant les applications' },
     ],
   },
   {
-    code: 'B3',
+    code: 'B1.3',
     title: "Developper la presence en ligne de l'organisation",
     sousCompetences: [
-      { code: 'B3.1', label: "Participer a la valorisation de l'image de l'organisation sur les medias numeriques" },
-      { code: 'B3.2', label: "Referencer les services en ligne de l'organisation et mesurer leur visibilite" },
-      { code: 'B3.3', label: "Participer a l'evolution d'un site Web exploitant les donnees de l'organisation" },
+      { code: 'B1.3-1', label: "Participer a la valorisation de l'image de l'organisation sur les medias numeriques en tenant compte du cadre juridique et des enjeux economiques" },
+      { code: 'B1.3-2', label: "Referencer les services en ligne de l'organisation et mesurer leur visibilite" },
+      { code: 'B1.3-3', label: "Participer a l'evolution d'un site Web exploitant les donnees de l'organisation" },
     ],
   },
   {
-    code: 'B4',
+    code: 'B1.4',
     title: 'Travailler en mode projet',
     sousCompetences: [
-      { code: 'B4.1', label: "Analyser les objectifs et les modalites d'organisation d'un projet" },
-      { code: 'B4.2', label: 'Planifier les activites' },
-      { code: 'B4.3', label: "Evaluer les indicateurs de suivi d'un projet et analyser les ecarts" },
+      { code: 'B1.4-1', label: "Analyser les objectifs et les modalites d'organisation d'un projet" },
+      { code: 'B1.4-2', label: 'Planifier les activites' },
+      { code: 'B1.4-3', label: "Evaluer les indicateurs de suivi d'un projet et analyser les ecarts" },
     ],
   },
   {
-    code: 'B5',
+    code: 'B1.5',
     title: 'Mettre a disposition des utilisateurs un service informatique',
     sousCompetences: [
-      { code: 'B5.1', label: "Realiser les tests d'integration et d'acceptation d'un service" },
-      { code: 'B5.2', label: 'Deployer un service' },
-      { code: 'B5.3', label: "Accompagner les utilisateurs dans la mise en place d'un service" },
+      { code: 'B1.5-1', label: "Realiser les tests d'integration et d'acceptation d'un service" },
+      { code: 'B1.5-2', label: 'Deployer un service' },
+      { code: 'B1.5-3', label: "Accompagner les utilisateurs dans la mise en place d'un service" },
     ],
   },
   {
-    code: 'B6',
+    code: 'B1.6',
     title: 'Organiser son developpement professionnel',
     sousCompetences: [
-      { code: 'B6.1', label: "Mettre en place son environnement d'apprentissage personnel" },
-      { code: 'B6.2', label: 'Mettre en oeuvre des outils et strategies de veille informationnelle' },
-      { code: 'B6.3', label: 'Gerer son identite professionnelle' },
-      { code: 'B6.4', label: 'Developper son projet professionnel' },
+      { code: 'B1.6-1', label: "Mettre en place son environnement d'apprentissage personnel" },
+      { code: 'B1.6-2', label: 'Mettre en oeuvre des outils et strategies de veille informationnelle' },
+      { code: 'B1.6-3', label: 'Gerer son identite professionnelle' },
+      { code: 'B1.6-4', label: 'Developper son projet professionnel' },
     ],
   },
 ];
@@ -112,7 +112,7 @@ export const realisations: Realisation[] = [
     periode: '2026',
     resume:
       'Site Web de veille cybersecurite developpe en PHP/MySQL : consultation de news classees par categorie, fiches detaillees, sources externes et documents PDF associes.',
-    sousCompetences: ['B1.1', 'B1.6', 'B3.1', 'B3.3', 'B5.1', 'B5.2'],
+    sousCompetences: ['B1.3-1', 'B1.3-3', 'B1.5-1', 'B1.5-2', 'B1.6-2'],
     contexte:
       'CyberNews est une realisation d\'atelier professionnel dont l\'objectif est de presenter des actualites importantes en cybersecurite, avec un focus sur les donnees personnelles. Le site sert de support de veille : l\'utilisateur consulte les informations par categorie, ouvre une fiche detaillee et accede aux sources externes ainsi qu\'aux documents PDF conserves dans le projet.\n\nLe dossier du projet contient une application PHP proceduralisee autour de plusieurs fichiers : une page d\'accueil, une page detaillee de news, un menu dynamique, une connexion MySQL, une feuille de style, un logo, un dossier de documents PDF et un dump SQL. La base `esa_cybernewsbd` contient les tables `categories` et `news`, reliees par une cle etrangere, afin d\'organiser les actualites par themes.\n\nLe contenu de veille reference plusieurs cas concrets : fuite de donnees chez Bouygues Telecom, attaques DDoS contre Glitz Paris, cyberattaque des lycees des Hauts-de-France, fuite Inovie Labosud, faille GLPI, Urssaf Pajemploi, CAF, ministere de l\'Interieur, HubEE, sanctions CNIL, KeepCool, ministere des Sports, ANTS et Rockstar Games. Chaque entree stocke un titre, un auteur, une date, un resume, une source Web, un PDF source et une categorie.\n\nUne attention particuliere a ete portee a la securite applicative : validation de l\'identifiant de news avec `FILTER_VALIDATE_INT`, requetes preparees pour charger une fiche, echappement des sorties HTML avec `htmlspecialchars`, ouverture securisee des liens externes avec `rel="noopener noreferrer"` et encodage `utf8mb4` pour la base de donnees. Le menu est genere dynamiquement depuis MySQL, ce qui permet d\'ajouter des categories ou des news sans modifier le HTML.',
     environnementTechno: [
@@ -206,7 +206,7 @@ export const realisations: Realisation[] = [
     periode: '2026',
     resume:
       'Site Web statique realise en equipe pour presenter l\'astronomie, les missions spatiales et les exoplanetes sur plusieurs pages responsives.',
-    sousCompetences: ['B1.1', 'B3.1', 'B4.1', 'B4.2'],
+    sousCompetences: ['B1.3-1', 'B1.3-3', 'B1.4-1', 'B1.4-2'],
     contexte:
       'Site pedagogique realise en equipe avec Thomas Sauveur, organise autour du systeme solaire, du Soleil, des galaxies, des exoplanetes, des agences spatiales et des entreprises privees.\n\nLe developpement comprend une arborescence multi-pages, une navigation commune, des ressources graphiques, du contenu editorial et une adaptation aux differentes tailles d\'ecran.',
     environnementTechno: ['HTML5', 'CSS3', 'Responsive design', 'Navigation multi-pages', 'Travail en equipe'],
@@ -250,7 +250,7 @@ export const realisations: Realisation[] = [
     periode: '2026',
     resume:
       'Application Web interne pour tracer les remises et retours de cles, avec scan de codes, historique, dashboard et parcours mobile.',
-    sousCompetences: ['B1.1', 'B1.6', 'B2.3', 'B3.3', 'B4.1', 'B4.2', 'B5.2', 'B5.3'],
+    sousCompetences: ['B1.1-6', 'B1.2-3', 'B1.3-3', 'B1.4-1', 'B1.4-2', 'B1.5-1', 'B1.5-2', 'B1.5-3'],
     contexte:
       'Le projet repond au besoin de la Mairie des Andelys de fiabiliser la remise de cles aux agents, prestataires et intervenants exterieurs. L\'application remplace un suivi manuel par un parcours de scan ou de saisie, puis conserve la cle, l\'emprunteur, les dates et le retour dans un historique.\n\nUne interface mobile permet de realiser les actions rapides au guichet. Le projet prend aussi en compte la protection des donnees : les informations de l\'emprunteur restent dans les operations d\'emprunt et ne sont pas gerees comme un annuaire de personnes.',
     environnementTechno: [
@@ -318,7 +318,7 @@ await client.auditLog.create({
     periode: '2026',
     resume:
       'Application Symfony de dematerialisation des fiches d\'entretien annuel : workflow de signatures, suivi RH, notifications, revision et export PDF.',
-    sousCompetences: ['B1.1', 'B1.3', 'B1.6', 'B2.1', 'B2.3', 'B3.3', 'B4.1', 'B4.2', 'B5.2', 'B6.1'],
+    sousCompetences: ['B1.1-3', 'B1.1-6', 'B1.2-1', 'B1.2-3', 'B1.3-3', 'B1.4-1', 'B1.4-2', 'B1.5-2', 'B1.6-1'],
     contexte:
       'La Mairie des Andelys gerait le circuit des entretiens professionnels sur papier, avec des deplacements entre signataires et peu de tracabilite. Le projet vise a dematerialiser le cycle complet : saisie, verrouillage progressif, signatures, notification, demande de revision et archivage PDF.\n\nLe besoin impose une gestion fine des roles (agent, evaluateur, RH, direction et autorite territoriale), des journaux d\'audit et des regles de conservation compatibles avec un usage administratif.',
     environnementTechno: [
@@ -400,7 +400,7 @@ await client.auditLog.create({
     periode: '2026',
     resume:
       'Application Web interne de preparation, arbitrage et export des budgets par section, exercice et type de depense.',
-    sousCompetences: ['B1.1', 'B1.3', 'B2.1', 'B3.3', 'B4.1', 'B4.2', 'B4.3', 'B5.2', 'B6.1'],
+    sousCompetences: ['B1.1-3', 'B1.2-1', 'B1.3-3', 'B1.4-1', 'B1.4-2', 'B1.4-3', 'B1.5-2', 'B1.6-1'],
     contexte:
       'Le projet centralise les demandes budgetaires des sections de la ville et remplace les tableaux isoles par un cycle partage : saisie, soumission, arbitrage, decision et export. Les responsables travaillent sur l\'exercice principal et peuvent comparer les annees de reference.\n\nLa conception s\'appuie sur un modele de donnees relationnel, des droits par role et un historique des decisions. La documentation du projet decrit egalement le deploiement Symfony/PostgreSQL dans Docker.',
     environnementTechno: [
@@ -482,7 +482,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Mise en place d\'un serveur FOG pour enregistrer des postes, inventorier leur materiel et leurs logiciels, puis preparer le deploiement.',
-    sousCompetences: ['B1.1', 'B1.4', 'B2.2', 'B5.2', 'B5.3'],
+    sousCompetences: ['B1.1-1', 'B1.1-4', 'B1.2-2', 'B1.5-2', 'B1.5-3'],
     contexte:
       'Administration d\'un parc de postes Windows depuis un serveur FOG installe sur Ubuntu : installation du serveur, enregistrement des hotes avec leurs adresses MAC et IP, puis inventaire du materiel, du stockage et des logiciels.\n\nDeploiement de logiciels et d\'images systeme pour reproduire une configuration sur des postes de test.',
     environnementTechno: ['FOG Project', 'Ubuntu Server', 'Windows 10', 'Interface Web', 'Inventaire materiel et logiciel', 'Deploiement d\'image'],
@@ -531,7 +531,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Creation, modification et suppression d\'utilisateurs et de groupes sous Ubuntu, avec gestion du proprietaire et des permissions de fichiers.',
-    sousCompetences: ['B1.3', 'B2.2', 'B5.2'],
+    sousCompetences: ['B1.1-3', 'B1.2-2', 'B1.5-2'],
     contexte:
       'Le compte rendu du TP met en pratique l\'administration des comptes locaux et des groupes sous Ubuntu. Les manipulations couvrent la creation d\'utilisateurs, l\'affectation a un groupe, le renommage et la suppression, puis la verification dans les fichiers systeme.\n\nLa seconde partie applique ces droits a un fichier : changement de proprietaire et de groupe, lecture des permissions et utilisation de chmod pour limiter les acces.',
     environnementTechno: ['Ubuntu / Linux', 'Shell', 'Utilisateurs et groupes', 'Permissions Unix', 'sudo'],
@@ -575,7 +575,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Installation et configuration d\'un serveur Samba sous Ubuntu, avec partages ouverts et partages restreints a des utilisateurs.',
-    sousCompetences: ['B1.3', 'B2.2', 'B5.2', 'B5.3'],
+    sousCompetences: ['B1.1-3', 'B1.2-2', 'B1.5-2', 'B1.5-3'],
     contexte:
       'Mise en place d\'un service de partage de fichiers sur Ubuntu : installation et activation de Samba, configuration de smb.conf et creation de plusieurs espaces avec des regles d\'acces differentes.\n\nTest d\'un partage ouvert et d\'un partage associe a un utilisateur Samba, avec verification des droits d\'acces effectifs.',
     environnementTechno: ['Ubuntu / Linux', 'Samba', 'smb.conf', 'systemctl', 'Droits d\'acces'],
@@ -619,7 +619,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Installation et configuration du role DHCP, creation d\'une etendue, reservation d\'adresse et observation des echanges reseau.',
-    sousCompetences: ['B1.1', 'B2.2', 'B5.1', 'B5.2'],
+    sousCompetences: ['B1.1-1', 'B1.2-2', 'B1.5-1', 'B1.5-2'],
     contexte:
       'Le TP porte sur le deploiement d\'un service DHCP sous Windows Server. La configuration comprend l\'installation du role, la definition d\'une etendue, la reservation d\'une adresse IP et la verification du fonctionnement.\n\nLes journaux DHCP et l\'Observateur d\'evenements sont consultes. Une capture Wireshark des echanges DHCP complete les tests en reliant la configuration du serveur aux paquets observes sur le reseau.',
     environnementTechno: ['Windows Server', 'DHCP', 'Etendue IP', 'Reservations DHCP', 'Observateur d\'evenements', 'Wireshark'],
@@ -663,7 +663,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Installation et configuration d\'un serveur Web IIS avec reseau, DNS, site, repertoire virtuel et protection d\'un dossier.',
-    sousCompetences: ['B1.1', 'B2.2', 'B5.1', 'B5.2'],
+    sousCompetences: ['B1.1-1', 'B1.2-2', 'B1.5-1', 'B1.5-2'],
     contexte:
       'Ce TP met en œuvre un serveur Web Microsoft IIS dans un environnement Windows Server. Le compte rendu decrit l\'installation du role, la configuration reseau du serveur et du client, la mise en place du DNS puis la creation d\'un site Web.\n\nUn repertoire virtuel et un dossier protege sont ajoutes afin de tester une configuration Web plus complete qu\'une simple page par defaut.',
     environnementTechno: ['Windows Server', 'IIS', 'DNS', 'HTTP', 'Repertoire virtuel', 'Tests client / serveur'],
@@ -707,7 +707,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Simulation d\'une infrastructure reseau avec Cisco Packet Tracer, adressage des equipements et validation de la communication.',
-    sousCompetences: ['B1.1', 'B1.4', 'B2.2', 'B5.1'],
+    sousCompetences: ['B1.1-1', 'B1.1-4', 'B1.2-2', 'B1.5-1'],
     contexte:
       'Construction d\'une topologie reseau de test dans Cisco Packet Tracer : connexion des equipements, adressage et verification avec les outils de simulation.\n\nModelisation de l\'infrastructure, application des configurations, observation des echanges et correction des erreurs de connectivite.',
     environnementTechno: ['Cisco Packet Tracer', 'TCP/IP', 'Adressage IP', 'Topologie reseau', 'Simulation de paquets'],
@@ -751,7 +751,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Creation d\'une base de donnees de films, definition des relations et exploitation des donnees avec des requetes SQL.',
-    sousCompetences: ['B1.1', 'B2.3', 'B5.1'],
+    sousCompetences: ['B1.2-3', 'B1.5-1'],
     contexte:
       'Creation de la base BDFilms a partir d\'un jeu de donnees de films et d\'artistes. Les tables de genres, artistes, films et distribution sont reliees par des cles primaires et etrangeres.\n\nEcriture de requetes de selection, de jointure, de regroupement et de comptage, puis verification des resultats.',
     environnementTechno: ['SQL Server', 'T-SQL', 'SQL Server Management Studio', 'Modele relationnel', 'Jointures et GROUP BY'],
@@ -795,7 +795,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Mise en pratique d\'une methode de chiffrement de fichiers et verification de la restitution dans un environnement de TP.',
-    sousCompetences: ['B1.6', 'B2.2', 'B5.1'],
+    sousCompetences: ['B1.1-6', 'B1.2-2', 'B1.5-1'],
     contexte:
       'Protection de fichiers par chiffrement : identification du fichier source, application de la procedure et verification de la restitution du fichier initial.\n\nControle de l\'integrite des donnees apres chiffrement et restitution.',
     environnementTechno: ['Windows / Linux selon l\'atelier', 'Chiffrement de fichiers', 'Verification d\'integrite', 'Protection des donnees'],
@@ -839,7 +839,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Etude encadree d\'un document PDF suspect, identification d\'indicateurs et redaction d\'un compte rendu d\'analyse.',
-    sousCompetences: ['B1.6', 'B2.2', 'B5.1'],
+    sousCompetences: ['B1.1-6', 'B1.2-2', 'B1.5-1'],
     contexte:
       'Analyse d\'un PDF suspect dans un laboratoire pedagogique isole de l\'environnement de production : observation de la structure du document et recherche d\'indicateurs.\n\nTravail sur un echantillon de test sans diffusion du fichier, puis redaction d\'une synthese des constats.',
     environnementTechno: ['Laboratoire de securite', 'Analyse de fichiers PDF', 'Indicateurs de compromission', 'Compte rendu technique'],
@@ -881,56 +881,56 @@ if (!$isGlobal) {
     nom: 'Profil LinkedIn',
     type: 'TP',
     resume: 'Construction et optimisation de la presence professionnelle en ligne.',
-    sousCompetences: ['B3.1', 'B3.3', 'B6.3'],
+    sousCompetences: ['B1.3-1', 'B1.3-3', 'B1.6-3'],
   },
   {
     slug: 'ap-site-web-equipe',
     nom: 'AP — Site Web Equipe',
     type: 'TP',
     resume: 'Realisation collective d\'un site Web d\'equipe.',
-    sousCompetences: ['B1.1', 'B4.1', 'B4.2', 'B5.2'],
+    sousCompetences: ['B1.3-3', 'B1.4-1', 'B1.4-2', 'B1.5-2'],
   },
   {
     slug: 'ap-cms-wordpress',
     nom: 'AP — CMS WordPress',
     type: 'TP',
     resume: 'Mise en place et configuration d\'un site WordPress.',
-    sousCompetences: ['B5.2', 'B5.3'],
+    sousCompetences: ['B1.5-2', 'B1.5-3'],
   },
   {
     slug: 'tp-windows-10-journalisation',
     nom: 'TP2 — Windows 10 et la journalisation',
     type: 'TP',
     resume: 'Configuration de la journalisation systeme et analyse des logs.',
-    sousCompetences: ['B1.4', 'B2.2'],
+    sousCompetences: ['B1.1-4', 'B1.2-2'],
   },
   {
     slug: 'tp-ms-dos',
     nom: 'TP — MS-DOS',
     type: 'TP',
     resume: 'Manipulation des commandes systeme MS-DOS.',
-    sousCompetences: ['B1.1', 'B2.2'],
+    sousCompetences: ['B1.1-1', 'B1.2-2'],
   },
   {
     slug: 'tp-powershell',
     nom: 'TP — PowerShell',
     type: 'TP',
     resume: 'Scripting d\'administration sous PowerShell.',
-    sousCompetences: ['B1.1', 'B2.2'],
+    sousCompetences: ['B1.1-1', 'B1.2-2'],
   },
   {
     slug: 'formatage-disque-windows',
     nom: 'Le Formatage de disque sous Windows',
     type: 'TP',
     resume: 'TP d’administration système consacré à la préparation et au formatage d’un disque sous Windows.',
-    sousCompetences: ['B1.1', 'B2.2'],
+    sousCompetences: ['B1.1-1', 'B1.2-2'],
   },
   {
     slug: 'installation-apache-linux',
     nom: 'Installation du Service Apache sur Linux',
     type: 'TP',
     resume: 'TP d’administration système consacré à l’installation et à la mise en service d’Apache sous Linux.',
-    sousCompetences: ['B1.1', 'B5.2'],
+    sousCompetences: ['B1.1-1', 'B1.5-2'],
   },
 ];
 
@@ -947,3 +947,10 @@ export const sousCompetenceByCode = (code: string): SousCompetence | undefined =
 
 export const competenceByCode = (code: string): Competence | undefined =>
   competencesB1.find((c) => c.code === code);
+
+/** Code officiel de la competence (B1.1 a B1.6) a partir d'un identifiant d'activite "B1.x-y". */
+export const competenceCodeOf = (code: string): string => code.split('-')[0];
+
+/** Codes officiels des competences mobilisees par une realisation, sans doublon, dans l'ordre du referentiel. */
+export const competencesOf = (r: Realisation): string[] =>
+  competencesB1.map((c) => c.code).filter((c) => r.sousCompetences.some((s) => competenceCodeOf(s) === c));
