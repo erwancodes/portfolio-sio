@@ -49,6 +49,17 @@ const { title, lang = 'fr', portfolio = false, description = lang === 'en'
       </main>
       <Footer lang={lang} />
     </div>
+    <script is:inline>
+      document.querySelectorAll('a[href]').forEach((link) => {
+        const href = link.getAttribute('href') || '';
+        const external = /^https?:\/\//.test(href) && new URL(href).host !== location.host;
+        const file = /\.(pdf|xlsx?|docx?|zip)(\?|#|$)/i.test(href);
+        if ((external || file) && !link.hasAttribute('target')) {
+          link.setAttribute('target', '_blank');
+          link.setAttribute('rel', 'noopener noreferrer');
+        }
+      });
+    </script>
     <AccessibilityZoom lang={lang} />
     <Analytics />
   </body>
