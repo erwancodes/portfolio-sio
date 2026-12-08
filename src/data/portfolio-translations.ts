@@ -127,4 +127,5 @@ export const portfolioEnglish: Record<string, string> = {
   'Swift (module natif)': 'Swift (native module)',
   'IA générative (AI SDK)': 'Generative AI (AI SDK)',
   'Voir les projets personnels': 'See my personal projects',
+  'Bases de données relationnelles et temps réel, requêtes SQL et persistance des données.': 'Relational and real-time databases, SQL queries and data persistence.',
 };
