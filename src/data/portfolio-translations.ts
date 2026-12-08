@@ -122,4 +122,9 @@ export const portfolioEnglish: Record<string, string> = {
   'Application iPhone qui calcule le total de ton panier pendant les courses : un budget, les prix des articles, et l’estimation qui se met à jour avant d’arriver en caisse.': 'iPhone app that tracks your cart total while shopping: a budget, item prices, and an estimate that updates before you reach the checkout.',
   'Plateforme pour développeurs qui relie les retours des utilisateurs, les décisions du développeur et ses agents IA de code, jusqu’à la pull request à valider.': 'Developer platform that connects user feedback, the developer’s decisions and their AI coding agents, all the way to a pull request ready for review.',
   'Compagnon Erasmus : des phrases utiles, des situations guidées, des repères culturels et Kaia, une assistante IA qui t’aide à trouver le bon mot au bon moment.': 'Erasmus companion: useful phrases, guided situations, cultural tips and Kaia, an AI assistant that helps you find the right words at the right time.',
+  'Mobile, IA & cloud': 'Mobile, AI & cloud',
+  'Des technologies mises en œuvre dans mes projets personnels publiés en ligne.': 'Technologies used in the personal projects I have shipped online.',
+  'Swift (module natif)': 'Swift (native module)',
+  'IA générative (AI SDK)': 'Generative AI (AI SDK)',
+  'Voir les projets personnels': 'See my personal projects',
 };
