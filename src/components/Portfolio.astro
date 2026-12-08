@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { articles, outils, themeVeille } from '../data/veille';
 import { stages } from '../data/stages';
+import { projets } from '../data/projets';
 import { frenchText } from '../text';
 import { portfolioEnglish, type PortfolioLanguage } from '../data/portfolio-translations';
 
@@ -142,6 +143,7 @@ const otherExperiences = [
     <nav class="mt-8 flex flex-wrap gap-2" aria-label={t("Accès rapide")}>
       <a href="#formations" class="rounded-md border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">{t("Formation")}</a>
       <a href="#stages" class="rounded-md border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">{t("Stages")}</a>
+      <a href="#projets-perso" class="rounded-md border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">{t("Projets perso")}</a>
       <a href="#competences" class="rounded-md border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">{t("Compétences")}</a>
       <a href="#modules" class="rounded-md border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">{t("Modules")}</a>
       <a href="#veille" class="rounded-md border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">{t("Veille")}</a>
@@ -169,6 +171,26 @@ const otherExperiences = [
         </div>
       ))}
       {otherExperiences.map((experience) => <article class="rounded-lg border border-border bg-card p-5"><div class="flex flex-wrap items-baseline justify-between gap-2"><p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">{t("Stage de Bac Pro")}</p><span class="font-mono text-[10px] text-muted-foreground">{experience.period}</span></div><h3 class="mt-2 font-medium">{experience.title}</h3><p class="mt-1 font-mono text-[10px] text-muted-foreground">{experience.place}</p><p class="mt-2 text-sm leading-relaxed text-muted-foreground">{experience.detail}</p></article>)}
+    </div>
+  </section>
+
+  <section id="projets-perso" class="scroll-mt-6 border-t border-border py-10">
+    <div class="flex flex-wrap items-end justify-between gap-3"><div><p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">{t("Projets personnels")}</p><h2 class="mt-2 text-xl font-semibold tracking-tight">{t("Mes applications en ligne")}</h2></div><span class="font-mono text-xs text-muted-foreground">{projets.length} {t("projets")}</span></div>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{t("En dehors des cours, je conçois et publie mes propres applications Web et mobiles, de l’idée à la mise en ligne.")}</p>
+    <div class="mt-5 grid gap-3 sm:grid-cols-2">
+      {projets.map((projet) => (
+        <a href={`/projet/${projet.slug}`} class="group flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-foreground/30">
+          <img src={projet.cover} alt={`${t("Page d’accueil de")} ${projet.nom}`} width="1440" height="900" loading="lazy" decoding="async" class="aspect-[16/10] w-full border-b border-border object-cover object-top transition duration-200 group-hover:brightness-95" />
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-center justify-between gap-3"><p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">{t(projet.categorie)}</p><span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-muted-foreground"><span class="h-1.5 w-1.5 rounded-full" style={`background-color: ${projet.couleur}`} aria-hidden="true"></span>{projet.domaine}</span></div>
+            <h3 class="mt-2 font-medium">{projet.nom}</h3>
+            <p class="mt-1 text-sm font-medium text-foreground/80">{t(projet.tagline)}</p>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{t(projet.resume)}</p>
+            <div class="mt-4 flex flex-wrap gap-1.5">{projet.stack.flatMap((groupe) => groupe.items).slice(0, 3).map((x) => <span class="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">{x}</span>)}</div>
+            <span class="mt-4 inline-flex text-xs font-medium text-muted-foreground transition-colors group-hover:text-foreground">{t("Découvrir le projet →")}</span>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
 

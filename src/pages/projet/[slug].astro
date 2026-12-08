@@ -1,0 +1,287 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ImageLightbox from '../../components/ImageLightbox.astro';
+import { projets, type ProjetImage } from '../../data/projets';
+import { competenceByCode } from '../../data/realisations';
+import { frenchText } from '../../text';
+import type { GetStaticPaths } from 'astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return projets.map((projet, index) => ({
+    params: { slug: projet.slug },
+    props: {
+      projet,
+      precedent: projets[(index - 1 + projets.length) % projets.length],
+      suivant: projets[(index + 1) % projets.length],
+    },
+  }));
+};
+
+const { projet, precedent, suivant } = Astro.props;
+
+const capturesDesktop = projet.galerie.filter((image: ProjetImage) => image.format === 'desktop' && image.src !== projet.cover);
+const capturesEtroites = projet.galerie.filter((image: ProjetImage) => image.format !== 'desktop');
+const hasMobile = capturesEtroites.some((image: ProjetImage) => image.format === 'mobile');
+const etroitesGrid = hasMobile ? 'grid-cols-2 sm:grid-cols-5' : 'grid-cols-2 sm:grid-cols-3';
+
+const pillClass =
+  'rounded-md border border-border bg-card px-3 py-2 font-mono text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground';
+---
+
+<Layout title={`${projet.nom} - Projet personnel - Erwan Sagnardon`} description={projet.resume}>
+  <article>
+    <a
+      href="/#projets-perso"
+      class="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+    >
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path d="M15 19l-7-7 7-7" />
+      </svg>
+      Retour au portfolio
+    </a>
+
+    <section class="pb-10 pt-8">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded border border-border bg-muted px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-muted-foreground">
+          Projet personnel · {projet.categorie}
+        </span>
+        <span class="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+          <span class="h-1.5 w-1.5 rounded-full" style={`background-color: ${projet.couleur}`} aria-hidden="true"></span>
+          {projet.statut}
+        </span>
+      </div>
+      <h1 class="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{projet.nom}</h1>
+      <p class="mt-2 text-lg font-medium">{projet.tagline}</p>
+      <p class="mt-4 max-w-2xl leading-relaxed text-muted-foreground">{projet.resume}</p>
+      <p class="mt-3 font-mono text-xs text-muted-foreground">{projet.periode} · {projet.plateforme}</p>
+
+      <div class="mt-6 flex flex-wrap gap-2">
+        <a
+          href={projet.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-md bg-foreground px-3 py-2 font-mono text-xs font-medium text-background transition-opacity hover:opacity-80"
+        >
+          {projet.domaine} <span aria-hidden="true">↗</span>
+        </a>
+        <a href="#but" class={pillClass}>Le but</a>
+        <a href="#fonctionnalites" class={pillClass}>Fonctionnalités</a>
+        <a href="#stack" class={pillClass}>Stack</a>
+        <a href="#captures" class={pillClass}>Captures</a>
+      </div>
+
+      <figure class="mt-8 overflow-hidden rounded-lg border border-border bg-card">
+        <button
+          type="button"
+          class="group relative block w-full cursor-zoom-in text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          data-image-lightbox-trigger
+          data-caption={`${projet.domaine} — page d’accueil`}
+          aria-label={`Afficher en plein écran : page d’accueil de ${projet.nom}`}
+        >
+          <img
+            src={projet.cover}
+            alt={`Page d’accueil de ${projet.nom} (${projet.domaine}).`}
+            width="1440"
+            height="900"
+            decoding="async"
+            class="h-auto w-full transition duration-200 group-hover:brightness-90 motion-reduce:transition-none"
+          />
+        </button>
+        <figcaption class="flex flex-wrap items-center justify-between gap-3 border-t border-border p-4">
+          <div>
+            <h2 class="font-medium">{projet.domaine}</h2>
+            <p class="mt-1 text-sm text-muted-foreground">Capture de la version en ligne.</p>
+          </div>
+          <a
+            href={projet.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+          >
+            Ouvrir le site <span aria-hidden="true">↗</span>
+          </a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="but" class="scroll-mt-6 border-t border-border py-10">
+      <p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">Le problème et le but</p>
+      <h2 class="mt-3 text-2xl font-semibold tracking-tight">Pourquoi {projet.nom} ?</h2>
+      <div class="mt-4 max-w-2xl space-y-3 leading-relaxed text-muted-foreground">
+        {projet.but.map((paragraphe: string) => <p>{paragraphe}</p>)}
+      </div>
+      <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        <div class="border-l border-border pl-4">
+          <h3 class="font-medium">Pour qui</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{projet.cible}</p>
+        </div>
+        <div class="border-l border-border pl-4">
+          <h3 class="font-medium">Mon rôle</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Projet mené seul, de l’idée à la mise en ligne : conception, développement, design,
+            déploiement et communication.
+          </p>
+        </div>
+      </div>
+      <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {projet.chiffres.map((chiffre: { valeur: string; label: string }) => (
+          <div class="rounded-lg border border-border bg-card p-4">
+            <dt class="sr-only">{chiffre.label}</dt>
+            <dd class="text-2xl font-semibold tracking-tight">{chiffre.valeur}</dd>
+            <dd class="mt-1 font-mono text-[11px] text-muted-foreground">{chiffre.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section id="fonctionnalites" class="scroll-mt-6 border-t border-border py-10">
+      <p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">Ce que fait l’application</p>
+      <h2 class="mt-3 text-2xl font-semibold tracking-tight">Fonctionnalités principales</h2>
+      <div class="mt-6 grid gap-3 sm:grid-cols-2">
+        {projet.fonctionnalites.map((f: { titre: string; detail: string }) => (
+          <div class="rounded-lg border border-border bg-card p-5">
+            <h3 class="font-medium">{f.titre}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{f.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="stack" class="scroll-mt-6 border-t border-border py-10">
+      <p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">Environnement technologique</p>
+      <h2 class="mt-3 text-2xl font-semibold tracking-tight">La stack</h2>
+      <div class="mt-6 divide-y divide-border rounded-lg border border-border bg-card">
+        {projet.stack.map((groupe: { categorie: string; items: string[] }) => (
+          <div class="grid gap-2 p-4 sm:grid-cols-[11rem_1fr] sm:items-center">
+            <p class="font-mono text-xs text-muted-foreground">{groupe.categorie}</p>
+            <div class="flex flex-wrap gap-1.5">
+              {groupe.items.map((item) => (
+                <span class="inline-flex items-center rounded-md border border-border bg-background px-2.5 py-0.5 font-mono text-xs">
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h3 class="mt-10 text-lg font-semibold tracking-tight">Choix techniques et défis</h3>
+      <ul class="mt-4 space-y-4">
+        {projet.defis.map((defi: { titre: string; detail: string }) => (
+          <li class="flex items-start gap-3">
+            <span class="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-foreground"></span>
+            <div>
+              <p class="font-medium">{defi.titre}</p>
+              <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{defi.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="captures" class="scroll-mt-6 border-t border-border py-10">
+      <p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">Captures d’écran</p>
+      <h2 class="mt-3 text-2xl font-semibold tracking-tight">{projet.nom} en images</h2>
+      <p class="mt-2 text-sm text-muted-foreground">Cliquer sur une image pour l’agrandir.</p>
+
+      <div class={`mt-6 flex gap-6 ${hasMobile ? "flex-col" : "flex-col-reverse"}`}>
+        {capturesEtroites.length > 0 && (
+          <div class={`grid gap-3 ${etroitesGrid}`}>
+            {capturesEtroites.map((image: ProjetImage) => (
+              <figure class="overflow-hidden rounded-lg border border-border bg-card">
+                <button
+                  type="button"
+                  class="group relative block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  data-image-lightbox-trigger
+                  data-caption={image.caption}
+                  aria-label={`Afficher en plein écran : ${image.alt}`}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-auto w-full transition duration-200 group-hover:brightness-90 motion-reduce:transition-none"
+                  />
+                </button>
+                <figcaption class="border-t border-border px-3 py-2 font-mono text-[11px] text-muted-foreground">
+                  {image.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          {capturesDesktop.map((image: ProjetImage) => (
+            <figure class="overflow-hidden rounded-lg border border-border bg-card sm:[&:last-child:nth-child(odd)]:col-span-2">
+              <button
+                type="button"
+                class="group relative block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                data-image-lightbox-trigger
+                data-caption={image.caption}
+                aria-label={`Afficher en plein écran : ${image.alt}`}
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="aspect-[16/10] w-full object-cover object-top transition duration-200 group-hover:brightness-90 motion-reduce:transition-none"
+                />
+              </button>
+              <figcaption class="border-t border-border px-4 py-2 font-mono text-xs text-muted-foreground">
+                {image.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="competences" class="scroll-mt-6 border-t border-border py-10">
+      <p class="font-mono text-xs uppercase tracking-wide text-muted-foreground">BTS SIO SLAM · Bloc 1</p>
+      <h2 class="mt-3 text-2xl font-semibold tracking-tight">Compétences mobilisées</h2>
+      <div class="mt-6 space-y-3">
+        {projet.competences.map((comp: { code: string; justification: string }) => {
+          const competence = competenceByCode(comp.code);
+          return (
+            <div class="rounded-lg border border-border p-4">
+              <div class="flex items-start gap-3">
+                <span class="inline-flex flex-shrink-0 items-center rounded border border-border bg-muted px-2 py-0.5 font-mono text-xs text-muted-foreground">
+                  {comp.code}
+                </span>
+                <div class="min-w-0">
+                  {competence && <h3 class="font-medium leading-snug">{frenchText(competence.title)}</h3>}
+                  <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{comp.justification}</p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <nav class="border-t border-border py-10" aria-label="Autres projets personnels">
+      <div class="grid gap-3 sm:grid-cols-2">
+        <a
+          href={`/projet/${precedent.slug}`}
+          class="group rounded-lg border border-border bg-card p-4 transition-colors hover:bg-accent"
+        >
+          <p class="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">← Projet précédent</p>
+          <p class="mt-1 font-medium">{precedent.nom}</p>
+          <p class="mt-1 text-sm text-muted-foreground">{precedent.tagline}</p>
+        </a>
+        <a
+          href={`/projet/${suivant.slug}`}
+          class="group rounded-lg border border-border bg-card p-4 text-right transition-colors hover:bg-accent"
+        >
+          <p class="font-mono text-[10px] uppercase tracking-wide text-muted-foreground">Projet suivant →</p>
+          <p class="mt-1 font-medium">{suivant.nom}</p>
+          <p class="mt-1 text-sm text-muted-foreground">{suivant.tagline}</p>
+        </a>
+      </div>
+    </nav>
+  </article>
+  <ImageLightbox />
+</Layout>
