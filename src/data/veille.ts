@@ -174,6 +174,28 @@ export const outils: Outil[] = [
       verdict: "Gardé pour les recherches multi-sources ; Feedly reste l'outil quotidien.",
     },
   },
+  {
+    nom: 'Claude',
+    type: 'mensuel',
+    categorie: 'Assistant IA',
+    url: 'https://claude.ai',
+    description:
+      "Assistant IA d'Anthropic utilise pour analyser et synthetiser les articles de veille, comparer plusieurs annonces sur un meme sujet et preparer la redaction des news.",
+    retourExperience:
+      "Tres utilise ce mois-ci : je lui donne un article ou une source primaire, il en extrait les points cles et les rattache a mes bornages. Je verifie ensuite chaque information dans la source avant publication.",
+    moisTeste: 'décembre 2026',
+    rex: {
+      pointsForts: [
+        "Synthèse claire d'articles longs ou techniques (papiers de recherche, annonces produit)",
+        "Aide à relier une news à mon bornage et à en dégager l'intérêt pour la robotique",
+      ],
+      limites: [
+        "Peut se tromper sur des faits récents : chaque information doit être vérifiée dans la source",
+        "Ne remplace pas un agrégateur pour détecter les nouvelles actualités",
+      ],
+      verdict: "Conservé pour l'analyse et la rédaction, en complément de Feedly pour la détection.",
+    },
+  },
 ];
 
 export const misesEnOeuvre: MiseEnOeuvre[] = [
