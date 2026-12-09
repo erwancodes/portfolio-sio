@@ -887,50 +887,347 @@ if (!$isGlobal) {
     slug: 'ap-site-web-equipe',
     nom: 'AP — Site Web Equipe',
     type: 'TP',
+    periode: '2025-2026',
     resume: 'Realisation collective d\'un site Web d\'equipe.',
     sousCompetences: ['B1.3-3', 'B1.4-1', 'B1.4-2', 'B1.5-2'],
+    contexte:
+      'Atelier professionnel mene en equipe avec Thomas Sauveur d\'octobre 2025 a janvier 2026 : realiser un site Web statique sur un theme choisi (l\'astronomie), l\'heberger, puis le dynamiser avec une base de donnees. Le site lui-meme est detaille dans la realisation « TP — Site Web statique Astronomie » ; cette fiche porte sur la conduite du projet.\n\nLe projet suivait une organisation imposee : un chef de projet par equipe, des livrables prefixes par le code equipe `ESA`, un fichier `seanceNN.txt` livre a chaque debut de seance (date et absents) et la saisie de toutes les taches dans Trello, avec estimation des durees et suivi a chaque seance. Les etapes : choix du theme, arborescence du site, charte graphique, realisation des pages, etude des hebergeurs, conception de la base de donnees (au moins 5 tables en relation) puis dynamisation.\n\nPour l\'hebergement, une etude comparative a ete realisee (GitHub Pages, Vercel, Netlify, OVHcloud, Hostinger, Wix, Infomaniak, InfinityFree). Le site statique a ete publie gratuitement sur GitHub Pages. La base `esa_bd_astronomie` organise ensuite les planetes autour d\'une table centrale `solar_system`, completee par des tables pour les galaxies, exoplanetes, agences spatiales, missions, telescopes et entreprises privees.',
+    environnementTechno: [
+      'HTML5 / CSS3',
+      'GitHub Pages',
+      'MySQL / phpMyAdmin',
+      'Trello',
+      'Excalidraw (arborescence)',
+      'Travail en equipe',
+    ],
+    preuves: [
+      {
+        bloc: 'B1',
+        obligatoire: true,
+        preuves: [
+          {
+            type: 'lien',
+            href: 'https://erwanexplorer.github.io/Site_web_equipe_Statique/',
+            label: 'Site heberge sur GitHub Pages',
+            caption: 'URL de publication livree a l\'issue de l\'etude des hebergeurs.',
+          },
+          {
+            type: 'pdf',
+            href: '/realisations/ap-site-web-equipe/charte-graphique.pdf',
+            label: 'Charte graphique du site',
+            caption: 'Maquette et charte graphique livrees avant la realisation des pages.',
+          },
+          {
+            type: 'code',
+            language: 'text',
+            content:
+              'ESA_seance2.txt : 02/10/2025, aucun absent\nESA_seance3.txt : 24/11/2025, aucun absent\nESA_seance4.txt : 27/11/2025, aucun absent\nESA_seance5.txt : 20/01/2026, aucun absent\nESA_seance6.txt : 21/01/2026, aucun absent\nESA_seance7.txt : 27/01/2026, aucun absent\nESA_seance8.txt : 28/01/2026, aucun absent',
+            caption: 'Suivi des seances livre par le chef de projet a chaque debut de seance.',
+          },
+        ],
+      },
+      {
+        bloc: 'B2',
+        preuves: [
+          {
+            type: 'image',
+            src: '/realisations/ap-site-web-equipe/schema-bd-astronomie.png',
+            caption: 'Schema de la base esa_bd_astronomie dans phpMyAdmin : tables des planetes reliees a solar_system.',
+          },
+          {
+            type: 'code',
+            language: 'text',
+            content:
+              'GitHub Pages : 100 % gratuit (retenu)\nVercel       : gratuit + abonnement\nNetlify      : gratuit + abonnement\nOVHcloud     : a partir de 0,99 EUR/mois\nHostinger    : offre payante\nWix          : gratuit\nInfomaniak   : essai gratuit\nInfinityFree : 100 % gratuit',
+            caption: 'Etude comparative des hebergeurs realisee avant la mise en ligne.',
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'ap-cms-wordpress',
     nom: 'AP — CMS WordPress',
     type: 'TP',
+    periode: '2026',
     resume: 'Mise en place et configuration d\'un site WordPress.',
     sousCompetences: ['B1.5-2', 'B1.5-3'],
+    contexte:
+      'Cet atelier professionnel, realise en binome, consistait a installer et configurer un site WordPress sur une pile Apache / MySQL / PHP, puis a y publier des articles (titre, contenu, categorie, image mise en avant).\n\nLe site a ete installe en local sous le nom `esa - CyberNews`, servi par un VirtualHost Apache (`esamonsitedecuisine.fr`) et une base MySQL dediee. Le theme Twenty Twenty-Four a ete active puis personnalise via l\'editeur de blocs (FSE), avec une page d\'accueil et un menu de navigation.\n\nEn parallele, j\'ai redige un document de synthese : comparaison CMS / generateur de site en ligne, tableau des principaux CMS et generateurs avec leurs parts de marche (W3Techs 2025), definitions du vocabulaire essentiel (back-office, front-office, VirtualHost, DNS, hachage, theme, extension, widget, article / page) et recensement des comptes crees avec leurs roles (Administrateur, Editeur, Auteur, Contributeur, Abonne, FTP/SSH, phpMyAdmin).',
+    environnementTechno: [
+      'WordPress',
+      'Apache (VirtualHost)',
+      'MySQL / phpMyAdmin',
+      'PHP',
+      'Theme Twenty Twenty-Four',
+      'Editeur de blocs (FSE)',
+    ],
+    preuves: [
+      {
+        bloc: 'B1',
+        obligatoire: true,
+        preuves: [
+          {
+            type: 'pdf',
+            href: '/realisations/ap-cms-wordpress/cms-wordpress-document.pdf',
+            label: 'Document CMS & WordPress',
+            caption: 'Synthese redigee : CMS vs generateurs, vocabulaire et comptes crees.',
+          },
+        ],
+      },
+      {
+        bloc: 'B2',
+        preuves: [
+          {
+            type: 'code',
+            language: 'text',
+            content:
+              'Administrateur  : acces complet (themes, extensions, utilisateurs, reglages)\nEditeur         : gere tous les contenus editoriaux\nAuteur          : publie et gere ses propres articles\nContributeur    : redige sans pouvoir publier (validation)\nAbonne          : lecture et gestion de son profil\nFTP / SSH       : acces aux fichiers du serveur\nphpMyAdmin      : administration de la base MySQL',
+            caption: 'Recensement des comptes et hierarchie des roles, appliquant le principe du moindre privilege.',
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'tp-windows-10-journalisation',
     nom: 'TP2 — Windows 10 et la journalisation',
     type: 'TP',
-    resume: 'Configuration de la journalisation systeme et analyse des logs.',
+    periode: '2025',
+    resume:
+      'Comparaison de NTFS (journalise) et d\'un systeme de fichiers sans journal sur un support de test, puis controle et reparation avec chkdsk.',
     sousCompetences: ['B1.1-4', 'B1.2-2'],
+    contexte:
+      'Ce TP etudie l\'effet de la journalisation NTFS sur la recuperation des donnees sous Windows. NTFS enregistre dans un journal les operations en cours sur les fichiers et dossiers (creation, suppression, modification) : apres une coupure de courant ou un plantage, le systeme relit ce journal au redemarrage pour remettre le volume dans un etat coherent.\n\nUn support de stockage a ete prepare puis formate en NTFS, des fichiers de test y ont ete crees, et la recuperation a ete observee apres redemarrage. La meme experience a ensuite ete menee sur un volume formate sans journalisation (FAT32 / exFAT), et chaque volume a ete verifie avec `chkdsk /f /r`.\n\nConclusion du compte rendu : NTFS est plus adapte aux environnements exposes aux coupures, car il repare automatiquement les erreurs de structure. La journalisation a toutefois ses limites : elle ne restaure ni un fichier supprime ou ecrase, ni des donnees perdues sur un disque physiquement endommage. Elle ne remplace donc pas une sauvegarde.',
+    environnementTechno: ['Windows 10 / 11', 'NTFS', 'FAT32 / exFAT', 'chkdsk', 'Gestion des disques', 'Invite de commandes administrateur'],
+    preuves: [
+      {
+        bloc: 'B1',
+        obligatoire: true,
+        preuves: [
+          {
+            type: 'image',
+            src: '/realisations/tp-windows-10-journalisation/screen-chkdsk-ntfs.png',
+            caption: 'chkdsk sur le volume NTFS : verification des index, des descripteurs de securite et espace occupe par le fichier journal.',
+          },
+          {
+            type: 'image',
+            src: '/realisations/tp-windows-10-journalisation/screen-chkdsk-exfat.png',
+            caption: 'chkdsk D: /f /r sur le volume exFAT : aucune ligne de fichier journal, verification limitee a la structure.',
+          },
+          {
+            type: 'code',
+            language: 'text',
+            caption: 'Protocole de test suivi dans le compte rendu.',
+            content:
+              'Preparation du support -> formatage NTFS\n  -> creation de fichiers de test\n  -> redemarrage et controle de la recuperation\n  -> chkdsk /f /r\n\nMeme protocole apres formatage sans journalisation\n  -> comparaison des resultats NTFS / FAT',
+          },
+        ],
+      },
+      {
+        bloc: 'B2',
+        preuves: [
+          {
+            type: 'code',
+            language: 'text',
+            caption: 'Analyse des resultats redigee dans le compte rendu.',
+            content:
+              'NTFS : le journal garde une trace des operations, les erreurs sont reparees au redemarrage.\nFAT32 : pas de journal, un fichier endommage ne peut pas etre repare, risque de perte plus eleve.\n\nLimites : la journalisation ne restaure pas un fichier supprime ou ecrase\net ne protege pas d\'une panne physique du disque.',
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'tp-ms-dos',
     nom: 'TP — MS-DOS',
     type: 'TP',
-    resume: 'Manipulation des commandes systeme MS-DOS.',
-    sousCompetences: ['B1.1-1', 'B1.2-2'],
+    periode: '2025-2026',
+    resume:
+      'Serie de TP en invite de commandes : navigation et filtres, redirections, variables d\'environnement, scripts batch de sauvegarde et archivage tar.',
+    sousCompetences: ['B1.1-1', 'B1.1-5', 'B1.2-2'],
+    contexte:
+      'Cette serie de TP couvre l\'administration de Windows en ligne de commande. Le TP1 porte sur les commandes de base : parcours des repertoires avec `dir` et ses filtres (fichiers caches, systeme, executables), redirections `>`, `>>`, `<` et pipe `| MORE`, recherche avec `FIND`, creation et suppression d\'arborescences, attributs de fichiers avec `ATTRIB`.\n\nLe TP2 introduit les variables d\'environnement, et le TP3 l\'ecriture de scripts batch : une sauvegarde automatique des fichiers texte, un menu interactif, un script de gestion de fichiers qui journalise ses erreurs dans `erreurs.log`, puis une sauvegarde differentielle qui ne copie que les fichiers nouveaux ou modifies et produit un rapport.\n\nLe TP de revision reprend l\'ensemble : creation d\'une arborescence de travail, redirection vers un fichier de rendu, variables, execution d\'un script et archivage final du dossier avec `tar`.',
+    environnementTechno: ['Windows', 'Invite de commandes (cmd)', 'Scripts batch (.bat)', 'Variables d\'environnement', 'Redirections et filtres', 'tar'],
+    preuves: [
+      {
+        bloc: 'B1',
+        obligatoire: true,
+        preuves: [
+          {
+            type: 'image',
+            src: '/realisations/tp-ms-dos/screen-tar-revision.png',
+            caption: 'TP de revision : contenu du dossier Rendu puis archivage et verification avec tar.',
+          },
+          {
+            type: 'code',
+            language: 'bat',
+            caption: 'Script de sauvegarde automatique des fichiers texte — sauvegarde.bat (TP3).',
+            content:
+              '@echo off\nREM Verification et creation du dossier\nIF NOT EXIST Sauvegarde MD Sauvegarde\nREM Copie des fichiers .txt vers le dossier Sauvegarde\nCOPY *.txt Sauvegarde\nECHO La copie des fichiers est terminee !\nPAUSE',
+          },
+        ],
+      },
+      {
+        bloc: 'B2',
+        preuves: [
+          {
+            type: 'code',
+            language: 'bat',
+            caption: 'Sauvegarde differentielle : copie des seuls fichiers nouveaux ou plus recents, avec rapport — sauvegarde_diff.bat (extrait).',
+            content:
+              'set logfile=sauvegarde.log\necho RAPPORT DE SAUVEGARDE DU %DATE% A %TIME% > %logfile%\nset compteur=0\nif not exist "%dest%" md "%dest%"\n\nfor %%f in ("%source%\\*.*") do (\n  set "copier=non"\n  if not exist "%dest%\\%%~nxf" (\n    set "copier=oui"\n  ) else (\n    xcopy "%%f" "%dest%\\" /D /L /Y | find "%%~nxf" > nul\n    if !errorlevel! equ 0 set "copier=oui"\n  )\n  if "!copier!"=="oui" (\n    copy /y "%%f" "%dest%\\" > nul\n    echo Fichier : %%~nxf - Taille : %%~zf octets >> %logfile%\n    set /a compteur+=1\n  )\n)',
+          },
+          {
+            type: 'code',
+            language: 'bat',
+            caption: 'Gestion des erreurs et journalisation — gestion.bat (extrait).',
+            content:
+              'set /p nomFichier=Nom du fichier :\nif not exist "%nomFichier%" (\n  echo Le fichier "%nomFichier%" est introuvable.\n  echo Fichier "%nomFichier%" introuvable a "%date% %time%" >> erreurs.log\n  exit /b\n)\nif not exist "Archives" mkdir "Archives"\ncopy "%nomFichier%" "Archives" > nul',
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'tp-powershell',
     nom: 'TP — PowerShell',
     type: 'TP',
-    resume: 'Scripting d\'administration sous PowerShell.',
-    sousCompetences: ['B1.1-1', 'B1.2-2'],
+    periode: '2025-2026',
+    resume:
+      'Cinq TP d\'administration Windows en PowerShell : inventaire du poste, pipelines et filtres, scripts de journalisation, boucles et fonctions de diagnostic.',
+    sousCompetences: ['B1.1-1', 'B1.1-4', 'B1.2-2'],
+    contexte:
+      'Cette serie de TP utilise PowerShell pour administrer un poste Windows. Le TP1 decouvre les cmdlets d\'information (`Get-ComputerInfo`, `Get-Process`, `Get-Service`, `Get-Help`), les variables et les operateurs, avec un scenario de responsable informatique : lister les comptes locaux, verifier l\'espace disque, l\'etat du service Windows Update et les erreurs systeme des dernieres 24 heures.\n\nLe TP2 travaille le pipeline avec `Where-Object`, `Sort-Object` et `Select-Object` : processus les plus gourmands en memoire ou en CPU, services arretes, proprietaires des processus via WMI, evenements systeme du jour. Le TP3 passe aux scripts : manipulation de fichiers et dossiers, parametres, puis scripts qui generent des fichiers de log horodates.\n\nLes TP4 et TP5 ajoutent conditions, boucles et fonctions. Le dernier exercice regroupe trois fonctions de diagnostic (espace disque, services arretes, processus gourmands avec un seuil parametrable) qui produisent un rapport.',
+    environnementTechno: ['PowerShell 5 / 7', 'Windows', 'Cmdlets Get-*', 'Pipeline et filtres', 'WMI', 'Journal d\'evenements', 'Scripts .ps1'],
+    preuves: [
+      {
+        bloc: 'B1',
+        obligatoire: true,
+        preuves: [
+          {
+            type: 'image',
+            src: '/realisations/tp-powershell/screen-get-psdrive.png',
+            caption: 'Scenario responsable informatique : espace utilise et libre sur chaque lecteur avec Get-PSDrive.',
+          },
+          {
+            type: 'code',
+            language: 'powershell',
+            caption: 'Commandes d\'inventaire et de diagnostic du poste (TP1 et TP2).',
+            content:
+              'Get-LocalUser\nGet-PSDrive -PSProvider FileSystem\nGet-Service -Name wuauserv\nGet-EventLog -LogName System -EntryType Error -After (Get-Date).AddDays(-1)\n\nGet-Process | Sort-Object CPU -Descending | Select-Object -First 5\nGet-Service | Where-Object { $_.Status -ne "Running" }',
+          },
+        ],
+      },
+      {
+        bloc: 'B2',
+        preuves: [
+          {
+            type: 'code',
+            language: 'powershell',
+            caption: 'Fonction de controle de l\'espace disque produisant un rapport — TP5, exercice.ps1 (extrait).',
+            content:
+              'Function Verifier-EspaceDisque {\n    $disques = Get-PSDrive -PSProvider FileSystem\n    $rapport = @()\n    foreach ($disque in $disques) {\n        if ($disque.Used -ne $null -and $disque.Free -ne $null) {\n            $libreGo = [math]::Round($disque.Free / 1GB, 2)\n            $totalGo = [math]::Round(($disque.Used + $disque.Free) / 1GB, 2)\n            $ligne = "Disque $($disque.Name): : $libreGo Go libres sur $totalGo Go"\n            Write-Output $ligne\n            $rapport += $ligne\n        }\n    }\n    return $rapport\n}',
+          },
+          {
+            type: 'code',
+            language: 'powershell',
+            caption: 'Generation d\'un fichier de log horodate — TP3, backup_exo3.ps1.',
+            content:
+              '$date = Get-Date -Format "yyyy-MM-dd_HH-mm-ss"\nNew-Item -ItemType Directory -Path .\\Logs -ErrorAction SilentlyContinue\n"Log cree le : $(Get-Date)" | Out-File -FilePath ".\\Logs\\log_$date.txt"',
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'formatage-disque-windows',
     nom: 'Le Formatage de disque sous Windows',
     type: 'TP',
+    periode: '2025',
     resume: 'TP d’administration système consacré à la préparation et au formatage d’un disque sous Windows.',
     sousCompetences: ['B1.1-1', 'B1.2-2'],
+    contexte:
+      'Ce TP d\'administration systeme portait sur la preparation complete d\'un disque sous Windows en ligne de commande, avec l\'utilitaire DiskPart lance en administrateur.\n\nLa demarche suit les etapes d\'un technicien qui recoit un nouveau support : identifier le bon disque (`list disk`, `select disk`), l\'effacer (`clean`), choisir le style de table de partitions (MBR ou GPT), creer une partition primaire, la formater (NTFS ou FAT32) puis lui attribuer une lettre de lecteur.\n\nLe TP comportait aussi une partie theorique : differences entre MBR et GPT (nombre de partitions, taille maximale, compatibilite BIOS / UEFI), entre NTFS et FAT32 (taille maximale de fichier, droits, journalisation) et entre formatage rapide et complet. Une attention particuliere est portee au choix du disque : une erreur de `select disk` suivie d\'un `clean` efface definitivement les donnees.',
+    environnementTechno: ['Windows 10 / 11', 'DiskPart', 'Invite de commandes (administrateur)', 'NTFS / FAT32', 'MBR / GPT'],
+    preuves: [
+      {
+        bloc: 'B1',
+        obligatoire: true,
+        preuves: [
+          {
+            type: 'code',
+            language: 'bat',
+            content:
+              'diskpart\nlist disk\nselect disk 1\nclean\nconvert gpt\ncreate partition primary\nformat fs=ntfs label="DONNEES" quick\nassign letter=E\nlist volume\nexit',
+            caption: 'Sequence DiskPart : selection, nettoyage, partitionnement GPT, formatage NTFS et attribution de lettre.',
+          },
+        ],
+      },
+      {
+        bloc: 'B2',
+        preuves: [
+          {
+            type: 'code',
+            language: 'text',
+            content:
+              'MBR   : 4 partitions primaires max, disque <= 2 To, BIOS\nGPT   : 128 partitions, disques > 2 To, UEFI\nNTFS  : droits, journalisation, fichiers > 4 Go\nFAT32 : compatibilite maximale, fichiers <= 4 Go\nquick : efface la table des fichiers sans verifier les secteurs',
+            caption: 'Synthese des notions theoriques abordees dans le TP.',
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'installation-apache-linux',
     nom: 'Installation du Service Apache sur Linux',
     type: 'TP',
-    resume: 'TP d’administration système consacré à l’installation et à la mise en service d’Apache sous Linux.',
-    sousCompetences: ['B1.1-1', 'B1.5-2'],
+    periode: '2026',
+    resume:
+      'Installation d\'Apache sous Ubuntu, ouverture du pare-feu, publication d\'un site, hote virtuel dedie et passage en HTTPS avec un certificat auto-signe.',
+    sousCompetences: ['B1.1-1', 'B1.5-1', 'B1.5-2'],
+    contexte:
+      'Activite de l\'atelier professionnel Linux consacree a la mise en service d\'un serveur Web Apache sur Ubuntu. Apres la mise a jour du systeme, le paquet apache2 est installe et l\'etat du service controle avec systemctl. Le pare-feu UFW est ensuite configure pour autoriser le profil Apache, puis le serveur est teste depuis un navigateur.\n\nLa page par defaut de /var/www/html est remplacee par une page personnalisee, puis un hote virtuel est cree : dossier dedie appartenant a www-data, fichier de configuration dans sites-available, activation avec a2ensite et rechargement du service. La resolution du nom du site est ensuite mise en place pour y acceder depuis le navigateur.\n\nLa derniere etape securise le site en HTTPS : activation du module SSL, creation d\'un certificat auto-signe, configuration d\'un VirtualHost sur le port 443 et activation du site securise.',
+    environnementTechno: ['Ubuntu', 'Apache 2', 'systemctl', 'UFW', 'VirtualHost', 'mod_ssl / HTTPS', 'Certificat auto-signe'],
+    preuves: [
+      {
+        bloc: 'B1',
+        obligatoire: true,
+        preuves: [
+          {
+            type: 'image',
+            src: '/realisations/installation-apache-linux/screen-apache-default.jpg',
+            caption: 'Test navigateur apres installation : page par defaut Apache2 servie par le serveur Ubuntu.',
+          },
+          {
+            type: 'code',
+            language: 'bash',
+            caption: 'Installation du service, controle et ouverture du pare-feu.',
+            content:
+              'sudo apt update\nsudo apt full-upgrade\nsudo apt install apache2\nsystemctl status apache2\n\nsudo ufw app list\nsudo ufw allow \'Apache\'\nsudo ufw status',
+          },
+        ],
+      },
+      {
+        bloc: 'B2',
+        preuves: [
+          {
+            type: 'code',
+            language: 'bash',
+            caption: 'Mise en place de l\'hote virtuel dedie.',
+            content:
+              'sudo mkdir /var/www/site-virtuel\nsudo chown www-data:www-data /var/www/site-virtuel\nsudo nano /var/www/site-virtuel/index.html\nsudo nano /etc/apache2/sites-available/site-virtuel.conf\nsudo a2ensite site-virtuel.conf\nsudo systemctl reload apache2',
+          },
+          {
+            type: 'code',
+            language: 'text',
+            caption: 'Etapes de securisation du site documentees dans le compte rendu.',
+            content:
+              'Activation du module SSL\n  -> creation d\'un certificat auto-signe\n  -> configuration du VirtualHost HTTPS (port 443)\n  -> activation du site securise et rechargement d\'Apache',
+          },
+        ],
+      },
+    ],
   },
 ];
 
