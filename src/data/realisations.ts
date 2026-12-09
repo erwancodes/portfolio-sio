@@ -949,7 +949,7 @@ if (!$isGlobal) {
     slug: 'ap-cms-wordpress',
     nom: 'AP — CMS WordPress',
     type: 'TP',
-    periode: '2026',
+    periode: '2025-2026',
     resume: 'Mise en place et configuration d\'un site WordPress.',
     sousCompetences: ['B1.5-2', 'B1.5-3'],
     contexte:
@@ -993,7 +993,7 @@ if (!$isGlobal) {
     slug: 'tp-windows-10-journalisation',
     nom: 'TP2 — Windows 10 et la journalisation',
     type: 'TP',
-    periode: '2025',
+    periode: '2025-2026',
     resume:
       'Comparaison de NTFS (journalise) et d\'un systeme de fichiers sans journal sur un support de test, puis controle et reparation avec chkdsk.',
     sousCompetences: ['B1.1-4', 'B1.2-2'],
@@ -1144,7 +1144,7 @@ if (!$isGlobal) {
     slug: 'formatage-disque-windows',
     nom: 'Le Formatage de disque sous Windows',
     type: 'TP',
-    periode: '2025',
+    periode: '2025-2026',
     resume: 'TP d’administration système consacré à la préparation et au formatage d’un disque sous Windows.',
     sousCompetences: ['B1.1-1', 'B1.2-2'],
     contexte:
@@ -1182,7 +1182,7 @@ if (!$isGlobal) {
     slug: 'installation-apache-linux',
     nom: 'Installation du Service Apache sur Linux',
     type: 'TP',
-    periode: '2026',
+    periode: '2025-2026',
     resume:
       'Installation d\'Apache sous Ubuntu, ouverture du pare-feu, publication d\'un site, hote virtuel dedie et passage en HTTPS avec un certificat auto-signe.',
     sousCompetences: ['B1.1-1', 'B1.5-1', 'B1.5-2'],
