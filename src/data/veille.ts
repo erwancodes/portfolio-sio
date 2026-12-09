@@ -175,6 +175,28 @@ export const outils: Outil[] = [
     },
   },
   {
+    nom: 'Grok',
+    type: 'mensuel',
+    categorie: 'Assistant IA connecte a X',
+    url: 'https://x.com/i/grok',
+    description:
+      "Assistant IA de xAI integre a X : interroge directement sous un post (@grok), il resume une annonce, retrouve le contexte et les reactions autour d'une actualite robotique.",
+    retourExperience:
+      "Pratique pour qualifier vite les annonces qui sortent d'abord sur X (startups humanoides, demos de robots) : je lui demande le contexte d'un post, puis je remonte a la source officielle avant de retenir la news.",
+    moisTeste: 'mai 2026',
+    rex: {
+      pointsForts: [
+        "Accès direct aux annonces publiées sur X, souvent avant les médias",
+        "Résumé et contexte d'un post en une question, sans quitter le fil",
+      ],
+      limites: [
+        "Réponses parfois approximatives ou basées sur des posts non vérifiés",
+        "Dépendant de X : peu utile pour les sources hors réseau social",
+      ],
+      verdict: "Utile pour repérer les annonces sur X, toujours avec vérification de la source officielle.",
+    },
+  },
+  {
     nom: 'Claude',
     type: 'mensuel',
     categorie: 'Assistant IA',
