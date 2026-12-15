@@ -112,7 +112,7 @@ export const realisations: Realisation[] = [
     periode: '2026',
     resume:
       'Site Web de veille cybersecurite developpe en PHP/MySQL : consultation de news classees par categorie, fiches detaillees, sources externes et documents PDF associes.',
-    sousCompetences: ['B1.3-1', 'B1.3-3', 'B1.5-1', 'B1.5-2', 'B1.6-2'],
+    sousCompetences: ['B1.3-3', 'B1.6-2'],
     contexte:
       'CyberNews est une realisation d\'atelier professionnel dont l\'objectif est de presenter des actualites importantes en cybersecurite, avec un focus sur les donnees personnelles. Le site sert de support de veille : l\'utilisateur consulte les informations par categorie, ouvre une fiche detaillee et accede aux sources externes ainsi qu\'aux documents PDF conserves dans le projet.\n\nLe dossier du projet contient une application PHP proceduralisee autour de plusieurs fichiers : une page d\'accueil, une page detaillee de news, un menu dynamique, une connexion MySQL, une feuille de style, un logo, un dossier de documents PDF et un dump SQL. La base `esa_cybernewsbd` contient les tables `categories` et `news`, reliees par une cle etrangere, afin d\'organiser les actualites par themes.\n\nLe contenu de veille reference plusieurs cas concrets : fuite de donnees chez Bouygues Telecom, attaques DDoS contre Glitz Paris, cyberattaque des lycees des Hauts-de-France, fuite Inovie Labosud, faille GLPI, Urssaf Pajemploi, CAF, ministere de l\'Interieur, HubEE, sanctions CNIL, KeepCool, ministere des Sports, ANTS et Rockstar Games. Chaque entree stocke un titre, un auteur, une date, un resume, une source Web, un PDF source et une categorie.\n\nUne attention particuliere a ete portee a la securite applicative : validation de l\'identifiant de news avec `FILTER_VALIDATE_INT`, requetes preparees pour charger une fiche, echappement des sorties HTML avec `htmlspecialchars`, ouverture securisee des liens externes avec `rel="noopener noreferrer"` et encodage `utf8mb4` pour la base de donnees. Le menu est genere dynamiquement depuis MySQL, ce qui permet d\'ajouter des categories ou des news sans modifier le HTML.',
     environnementTechno: [
@@ -206,7 +206,7 @@ export const realisations: Realisation[] = [
     periode: '2026',
     resume:
       'Site Web statique realise en equipe pour presenter l\'astronomie, les missions spatiales et les exoplanetes sur plusieurs pages responsives.',
-    sousCompetences: ['B1.3-1', 'B1.3-3', 'B1.4-1', 'B1.4-2'],
+    sousCompetences: ['B1.3-3'],
     contexte:
       'Site pedagogique realise en equipe avec Thomas Sauveur, organise autour du systeme solaire, du Soleil, des galaxies, des exoplanetes, des agences spatiales et des entreprises privees.\n\nLe developpement comprend une arborescence multi-pages, une navigation commune, des ressources graphiques, du contenu editorial et une adaptation aux differentes tailles d\'ecran.',
     environnementTechno: ['HTML5', 'CSS3', 'Responsive design', 'Navigation multi-pages', 'Travail en equipe'],
@@ -250,7 +250,7 @@ export const realisations: Realisation[] = [
     periode: '2026',
     resume:
       'Application Web interne pour tracer les remises et retours de cles, avec scan de codes, historique, dashboard et parcours mobile.',
-    sousCompetences: ['B1.1-6', 'B1.2-3', 'B1.3-3', 'B1.4-1', 'B1.4-2', 'B1.5-1', 'B1.5-2', 'B1.5-3'],
+    sousCompetences: ['B1.2-3', 'B1.5-1', 'B1.6-1'],
     contexte:
       'Le projet repond au besoin de la Mairie des Andelys de fiabiliser la remise de cles aux agents, prestataires et intervenants exterieurs. L\'application remplace un suivi manuel par un parcours de scan ou de saisie, puis conserve la cle, l\'emprunteur, les dates et le retour dans un historique.\n\nUne interface mobile permet de realiser les actions rapides au guichet. Le projet prend aussi en compte la protection des donnees : les informations de l\'emprunteur restent dans les operations d\'emprunt et ne sont pas gerees comme un annuaire de personnes.',
     environnementTechno: [
@@ -318,7 +318,7 @@ await client.auditLog.create({
     periode: '2026',
     resume:
       'Application Symfony de dematerialisation des fiches d\'entretien annuel : workflow de signatures, suivi RH, notifications, revision et export PDF.',
-    sousCompetences: ['B1.1-3', 'B1.1-6', 'B1.2-1', 'B1.2-3', 'B1.3-3', 'B1.4-1', 'B1.4-2', 'B1.5-2', 'B1.6-1'],
+    sousCompetences: ['B1.1-6', 'B1.2-1', 'B1.4-1', 'B1.4-2', 'B1.4-3', 'B1.5-3'],
     contexte:
       'La Mairie des Andelys gerait le circuit des entretiens professionnels sur papier, avec des deplacements entre signataires et peu de tracabilite. Le projet vise a dematerialiser le cycle complet : saisie, verrouillage progressif, signatures, notification, demande de revision et archivage PDF.\n\nLe besoin impose une gestion fine des roles (agent, evaluateur, RH, direction et autorite territoriale), des journaux d\'audit et des regles de conservation compatibles avec un usage administratif.',
     environnementTechno: [
@@ -400,7 +400,7 @@ await client.auditLog.create({
     periode: '2026',
     resume:
       'Application Web interne de preparation, arbitrage et export des budgets par section, exercice et type de depense.',
-    sousCompetences: ['B1.1-3', 'B1.2-1', 'B1.3-3', 'B1.4-1', 'B1.4-2', 'B1.4-3', 'B1.5-2', 'B1.6-1'],
+    sousCompetences: ['B1.1-3', 'B1.3-3', 'B1.5-2'],
     contexte:
       'Le projet centralise les demandes budgetaires des sections de la ville et remplace les tableaux isoles par un cycle partage : saisie, soumission, arbitrage, decision et export. Les responsables travaillent sur l\'exercice principal et peuvent comparer les annees de reference.\n\nLa conception s\'appuie sur un modele de donnees relationnel, des droits par role et un historique des decisions. La documentation du projet decrit egalement le deploiement Symfony/PostgreSQL dans Docker.',
     environnementTechno: [
@@ -482,9 +482,9 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Mise en place d\'un serveur FOG pour enregistrer des postes, inventorier leur materiel et leurs logiciels, puis preparer le deploiement.',
-    sousCompetences: ['B1.1-1', 'B1.1-4', 'B1.2-2', 'B1.5-2', 'B1.5-3'],
+    sousCompetences: ['B1.1-1', 'B1.1-4', 'B1.2-2', 'B1.5-2'],
     contexte:
-      'Administration d\'un parc de postes Windows depuis un serveur FOG installe sur Ubuntu : installation du serveur, enregistrement des hotes avec leurs adresses MAC et IP, puis inventaire du materiel, du stockage et des logiciels.\n\nDeploiement de logiciels et d\'images systeme pour reproduire une configuration sur des postes de test.',
+      'Administration d\'un parc de postes Windows depuis un serveur FOG installe sur Ubuntu : installation du serveur, enregistrement des hotes avec leurs adresses MAC et IP, puis inventaire du materiel, du stockage et des logiciels.\n\nDeploiement silencieux de Notepad++ par un snap-in associe a un hote ou a un groupe, puis capture d\'une image systeme depuis un poste modele et deploiement sur les machines cibles. Verification apres deploiement : logiciel installe, parametres corrects, connexion reseau et ouverture de session.',
     environnementTechno: ['FOG Project', 'Ubuntu Server', 'Windows 10', 'Interface Web', 'Inventaire materiel et logiciel', 'Deploiement d\'image'],
     preuves: [
       {
@@ -531,7 +531,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Creation, modification et suppression d\'utilisateurs et de groupes sous Ubuntu, avec gestion du proprietaire et des permissions de fichiers.',
-    sousCompetences: ['B1.1-3', 'B1.2-2', 'B1.5-2'],
+    sousCompetences: ['B1.1-3', 'B1.2-2'],
     contexte:
       'Le compte rendu du TP met en pratique l\'administration des comptes locaux et des groupes sous Ubuntu. Les manipulations couvrent la creation d\'utilisateurs, l\'affectation a un groupe, le renommage et la suppression, puis la verification dans les fichiers systeme.\n\nLa seconde partie applique ces droits a un fichier : changement de proprietaire et de groupe, lecture des permissions et utilisation de chmod pour limiter les acces.',
     environnementTechno: ['Ubuntu / Linux', 'Shell', 'Utilisateurs et groupes', 'Permissions Unix', 'sudo'],
@@ -575,7 +575,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Installation et configuration d\'un serveur Samba sous Ubuntu, avec partages ouverts et partages restreints a des utilisateurs.',
-    sousCompetences: ['B1.1-3', 'B1.2-2', 'B1.5-2', 'B1.5-3'],
+    sousCompetences: ['B1.1-3', 'B1.2-2', 'B1.5-2'],
     contexte:
       'Mise en place d\'un service de partage de fichiers sur Ubuntu : installation et activation de Samba, configuration de smb.conf et creation de plusieurs espaces avec des regles d\'acces differentes.\n\nTest d\'un partage ouvert et d\'un partage associe a un utilisateur Samba, avec verification des droits d\'acces effectifs.',
     environnementTechno: ['Ubuntu / Linux', 'Samba', 'smb.conf', 'systemctl', 'Droits d\'acces'],
@@ -619,7 +619,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Installation et configuration du role DHCP, creation d\'une etendue, reservation d\'adresse et observation des echanges reseau.',
-    sousCompetences: ['B1.1-1', 'B1.2-2', 'B1.5-1', 'B1.5-2'],
+    sousCompetences: ['B1.2-2', 'B1.5-2'],
     contexte:
       'Le TP porte sur le deploiement d\'un service DHCP sous Windows Server. La configuration comprend l\'installation du role, la definition d\'une etendue, la reservation d\'une adresse IP et la verification du fonctionnement.\n\nLes journaux DHCP et l\'Observateur d\'evenements sont consultes. Une capture Wireshark des echanges DHCP complete les tests en reliant la configuration du serveur aux paquets observes sur le reseau.',
     environnementTechno: ['Windows Server', 'DHCP', 'Etendue IP', 'Reservations DHCP', 'Observateur d\'evenements', 'Wireshark'],
@@ -663,7 +663,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Installation et configuration d\'un serveur Web IIS avec reseau, DNS, site, repertoire virtuel et protection d\'un dossier.',
-    sousCompetences: ['B1.1-1', 'B1.2-2', 'B1.5-1', 'B1.5-2'],
+    sousCompetences: ['B1.2-2', 'B1.5-2'],
     contexte:
       'Ce TP met en œuvre un serveur Web Microsoft IIS dans un environnement Windows Server. Le compte rendu decrit l\'installation du role, la configuration reseau du serveur et du client, la mise en place du DNS puis la creation d\'un site Web.\n\nUn repertoire virtuel et un dossier protege sont ajoutes afin de tester une configuration Web plus complete qu\'une simple page par defaut.',
     environnementTechno: ['Windows Server', 'IIS', 'DNS', 'HTTP', 'Repertoire virtuel', 'Tests client / serveur'],
@@ -707,7 +707,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Simulation d\'une infrastructure reseau avec Cisco Packet Tracer, adressage des equipements et validation de la communication.',
-    sousCompetences: ['B1.1-1', 'B1.1-4', 'B1.2-2', 'B1.5-1'],
+    sousCompetences: ['B1.1-1', 'B1.2-2'],
     contexte:
       'Construction d\'une topologie reseau de test dans Cisco Packet Tracer : connexion des equipements, adressage et verification avec les outils de simulation.\n\nModelisation de l\'infrastructure, application des configurations, observation des echanges et correction des erreurs de connectivite.',
     environnementTechno: ['Cisco Packet Tracer', 'TCP/IP', 'Adressage IP', 'Topologie reseau', 'Simulation de paquets'],
@@ -751,7 +751,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Creation d\'une base de donnees de films, definition des relations et exploitation des donnees avec des requetes SQL.',
-    sousCompetences: ['B1.2-3', 'B1.5-1'],
+    sousCompetences: ['B1.2-3'],
     contexte:
       'Creation de la base BDFilms a partir d\'un jeu de donnees de films et d\'artistes. Les tables de genres, artistes, films et distribution sont reliees par des cles primaires et etrangeres.\n\nEcriture de requetes de selection, de jointure, de regroupement et de comptage, puis verification des resultats.',
     environnementTechno: ['SQL Server', 'T-SQL', 'SQL Server Management Studio', 'Modele relationnel', 'Jointures et GROUP BY'],
@@ -795,7 +795,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Mise en pratique d\'une methode de chiffrement de fichiers et verification de la restitution dans un environnement de TP.',
-    sousCompetences: ['B1.1-6', 'B1.2-2', 'B1.5-1'],
+    sousCompetences: ['B1.1-6', 'B1.2-2'],
     contexte:
       'Protection de fichiers par chiffrement : identification du fichier source, application de la procedure et verification de la restitution du fichier initial.\n\nControle de l\'integrite des donnees apres chiffrement et restitution.',
     environnementTechno: ['Windows / Linux selon l\'atelier', 'Chiffrement de fichiers', 'Verification d\'integrite', 'Protection des donnees'],
@@ -839,7 +839,7 @@ if (!$isGlobal) {
     periode: '2026',
     resume:
       'Etude encadree d\'un document PDF suspect, identification d\'indicateurs et redaction d\'un compte rendu d\'analyse.',
-    sousCompetences: ['B1.1-6', 'B1.2-2', 'B1.5-1'],
+    sousCompetences: ['B1.1-6', 'B1.2-2'],
     contexte:
       'Analyse d\'un PDF suspect dans un laboratoire pedagogique isole de l\'environnement de production : observation de la structure du document et recherche d\'indicateurs.\n\nTravail sur un echantillon de test sans diffusion du fichier, puis redaction d\'une synthese des constats.',
     environnementTechno: ['Laboratoire de securite', 'Analyse de fichiers PDF', 'Indicateurs de compromission', 'Compte rendu technique'],
@@ -881,7 +881,7 @@ if (!$isGlobal) {
     nom: 'Profil LinkedIn',
     type: 'TP',
     resume: 'Construction et optimisation de la presence professionnelle en ligne.',
-    sousCompetences: ['B1.3-1', 'B1.3-3', 'B1.6-3'],
+    sousCompetences: ['B1.6-3'],
   },
   {
     slug: 'ap-site-web-equipe',
@@ -889,7 +889,7 @@ if (!$isGlobal) {
     type: 'TP',
     periode: '2025-2026',
     resume: 'Realisation collective d\'un site Web d\'equipe.',
-    sousCompetences: ['B1.3-3', 'B1.4-1', 'B1.4-2', 'B1.5-2'],
+    sousCompetences: ['B1.1-2', 'B1.3-3', 'B1.4-1', 'B1.4-2', 'B1.5-2'],
     contexte:
       'Atelier professionnel mene en equipe avec Thomas Sauveur d\'octobre 2025 a janvier 2026 : realiser un site Web statique sur un theme choisi (l\'astronomie), l\'heberger, puis le dynamiser avec une base de donnees. Le site lui-meme est detaille dans la realisation « TP — Site Web statique Astronomie » ; cette fiche porte sur la conduite du projet.\n\nLe projet suivait une organisation imposee : un chef de projet par equipe, des livrables prefixes par le code equipe `ESA`, un fichier `seanceNN.txt` livre a chaque debut de seance (date et absents) et la saisie de toutes les taches dans Trello, avec estimation des durees et suivi a chaque seance. Les etapes : choix du theme, arborescence du site, charte graphique, realisation des pages, etude des hebergeurs, conception de la base de donnees (au moins 5 tables en relation) puis dynamisation.\n\nPour l\'hebergement, une etude comparative a ete realisee (GitHub Pages, Vercel, Netlify, OVHcloud, Hostinger, Wix, Infomaniak, InfinityFree). Le site statique a ete publie gratuitement sur GitHub Pages. La base `esa_bd_astronomie` organise ensuite les planetes autour d\'une table centrale `solar_system`, completee par des tables pour les galaxies, exoplanetes, agences spatiales, missions, telescopes et entreprises privees.',
     environnementTechno: [
@@ -951,7 +951,7 @@ if (!$isGlobal) {
     type: 'TP',
     periode: '2025-2026',
     resume: 'Mise en place et configuration d\'un site WordPress.',
-    sousCompetences: ['B1.5-2', 'B1.5-3'],
+    sousCompetences: ['B1.1-3', 'B1.3-3'],
     contexte:
       'Cet atelier professionnel, realise en binome, consistait a installer et configurer un site WordPress sur une pile Apache / MySQL / PHP, puis a y publier des articles (titre, contenu, categorie, image mise en avant).\n\nLe site a ete installe en local sous le nom `esa - CyberNews`, servi par un VirtualHost Apache (`esamonsitedecuisine.fr`) et une base MySQL dediee. Le theme Twenty Twenty-Four a ete active puis personnalise via l\'editeur de blocs (FSE), avec une page d\'accueil et un menu de navigation.\n\nEn parallele, j\'ai redige un document de synthese : comparaison CMS / generateur de site en ligne, tableau des principaux CMS et generateurs avec leurs parts de marche (W3Techs 2025), definitions du vocabulaire essentiel (back-office, front-office, VirtualHost, DNS, hachage, theme, extension, widget, article / page) et recensement des comptes crees avec leurs roles (Administrateur, Editeur, Auteur, Contributeur, Abonne, FTP/SSH, phpMyAdmin).',
     environnementTechno: [
@@ -1045,7 +1045,7 @@ if (!$isGlobal) {
     periode: '2025-2026',
     resume:
       'Serie de TP en invite de commandes : navigation et filtres, redirections, variables d\'environnement, scripts batch de sauvegarde et archivage tar.',
-    sousCompetences: ['B1.1-1', 'B1.1-5', 'B1.2-2'],
+    sousCompetences: ['B1.1-5', 'B1.2-2'],
     contexte:
       'Cette serie de TP couvre l\'administration de Windows en ligne de commande. Le TP1 porte sur les commandes de base : parcours des repertoires avec `dir` et ses filtres (fichiers caches, systeme, executables), redirections `>`, `>>`, `<` et pipe `| MORE`, recherche avec `FIND`, creation et suppression d\'arborescences, attributs de fichiers avec `ATTRIB`.\n\nLe TP2 introduit les variables d\'environnement, et le TP3 l\'ecriture de scripts batch : une sauvegarde automatique des fichiers texte, un menu interactif, un script de gestion de fichiers qui journalise ses erreurs dans `erreurs.log`, puis une sauvegarde differentielle qui ne copie que les fichiers nouveaux ou modifies et produit un rapport.\n\nLe TP de revision reprend l\'ensemble : creation d\'une arborescence de travail, redirection vers un fichier de rendu, variables, execution d\'un script et archivage final du dossier avec `tar`.',
     environnementTechno: ['Windows', 'Invite de commandes (cmd)', 'Scripts batch (.bat)', 'Variables d\'environnement', 'Redirections et filtres', 'tar'],
@@ -1096,7 +1096,7 @@ if (!$isGlobal) {
     periode: '2025-2026',
     resume:
       'Cinq TP d\'administration Windows en PowerShell : inventaire du poste, pipelines et filtres, scripts de journalisation, boucles et fonctions de diagnostic.',
-    sousCompetences: ['B1.1-1', 'B1.1-4', 'B1.2-2'],
+    sousCompetences: ['B1.1-1', 'B1.2-2'],
     contexte:
       'Cette serie de TP utilise PowerShell pour administrer un poste Windows. Le TP1 decouvre les cmdlets d\'information (`Get-ComputerInfo`, `Get-Process`, `Get-Service`, `Get-Help`), les variables et les operateurs, avec un scenario de responsable informatique : lister les comptes locaux, verifier l\'espace disque, l\'etat du service Windows Update et les erreurs systeme des dernieres 24 heures.\n\nLe TP2 travaille le pipeline avec `Where-Object`, `Sort-Object` et `Select-Object` : processus les plus gourmands en memoire ou en CPU, services arretes, proprietaires des processus via WMI, evenements systeme du jour. Le TP3 passe aux scripts : manipulation de fichiers et dossiers, parametres, puis scripts qui generent des fichiers de log horodates.\n\nLes TP4 et TP5 ajoutent conditions, boucles et fonctions. Le dernier exercice regroupe trois fonctions de diagnostic (espace disque, services arretes, processus gourmands avec un seuil parametrable) qui produisent un rapport.',
     environnementTechno: ['PowerShell 5 / 7', 'Windows', 'Cmdlets Get-*', 'Pipeline et filtres', 'WMI', 'Journal d\'evenements', 'Scripts .ps1'],
@@ -1146,7 +1146,7 @@ if (!$isGlobal) {
     type: 'TP',
     periode: '2025-2026',
     resume: 'TP d’administration système consacré à la préparation et au formatage d’un disque sous Windows.',
-    sousCompetences: ['B1.1-1', 'B1.2-2'],
+    sousCompetences: ['B1.2-2'],
     contexte:
       'Ce TP d\'administration systeme portait sur la preparation complete d\'un disque sous Windows en ligne de commande, avec l\'utilitaire DiskPart lance en administrateur.\n\nLa demarche suit les etapes d\'un technicien qui recoit un nouveau support : identifier le bon disque (`list disk`, `select disk`), l\'effacer (`clean`), choisir le style de table de partitions (MBR ou GPT), creer une partition primaire, la formater (NTFS ou FAT32) puis lui attribuer une lettre de lecteur.\n\nLe TP comportait aussi une partie theorique : differences entre MBR et GPT (nombre de partitions, taille maximale, compatibilite BIOS / UEFI), entre NTFS et FAT32 (taille maximale de fichier, droits, journalisation) et entre formatage rapide et complet. Une attention particuliere est portee au choix du disque : une erreur de `select disk` suivie d\'un `clean` efface definitivement les donnees.',
     environnementTechno: ['Windows 10 / 11', 'DiskPart', 'Invite de commandes (administrateur)', 'NTFS / FAT32', 'MBR / GPT'],
@@ -1185,7 +1185,7 @@ if (!$isGlobal) {
     periode: '2025-2026',
     resume:
       'Installation d\'Apache sous Ubuntu, ouverture du pare-feu, publication d\'un site, hote virtuel dedie et passage en HTTPS avec un certificat auto-signe.',
-    sousCompetences: ['B1.1-1', 'B1.5-1', 'B1.5-2'],
+    sousCompetences: ['B1.5-2'],
     contexte:
       'Activite de l\'atelier professionnel Linux consacree a la mise en service d\'un serveur Web Apache sur Ubuntu. Apres la mise a jour du systeme, le paquet apache2 est installe et l\'etat du service controle avec systemctl. Le pare-feu UFW est ensuite configure pour autoriser le profil Apache, puis le serveur est teste depuis un navigateur.\n\nLa page par defaut de /var/www/html est remplacee par une page personnalisee, puis un hote virtuel est cree : dossier dedie appartenant a www-data, fichier de configuration dans sites-available, activation avec a2ensite et rechargement du service. La resolution du nom du site est ensuite mise en place pour y acceder depuis le navigateur.\n\nLa derniere etape securise le site en HTTPS : activation du module SSL, creation d\'un certificat auto-signe, configuration d\'un VirtualHost sur le port 443 et activation du site securise.',
     environnementTechno: ['Ubuntu', 'Apache 2', 'systemctl', 'UFW', 'VirtualHost', 'mod_ssl / HTTPS', 'Certificat auto-signe'],
